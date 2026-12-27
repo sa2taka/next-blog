@@ -2449,14 +2449,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.0":
-  version: 1.7.0
-  resolution: "@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.0"
+"@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.2":
+  version: 1.7.2
+  resolution: "@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.2"
   dependencies:
     "@textlint/regexp-string-matcher": "npm:^2.0.2"
-    kuromojin: "npm:^3.0.1"
-    textlint-util-to-string: "npm:^3.3.4"
-  checksum: 10c0/456511fe6e289daaa168f856430a87bf6e8962f9e38edfdac00011f9c4f725d8537a58a63318da2e4890d6b2b3ad47ebfe014c39cc08dbe4fcbac2831af019ad
+    kuromojin: "npm:^3.1.0"
+    textlint-util-to-string: "npm:^3.3.6"
+  checksum: 10c0/39989de8def38b8471f40dbbb798178f7dea36f262bb42e3f906cb8fb60d0cda7423b45d526656d4a505abc24e5cbd4e97453db5064f058b3f57b72c18d5866c
   languageName: node
   linkType: hard
 
@@ -2502,6 +2502,13 @@ __metadata:
   version: 15.7.1
   resolution: "@textlint/ast-node-types@npm:15.7.1"
   checksum: 10c0/360a66fe4ba0bbf0fd04688f1267e2e4a5b71538be03c6bf55103d55b62432886454f353ac032782cc4bd13bd407e460fe7a3e46bfeb1691b75048bbf68331ba
+  languageName: node
+  linkType: hard
+
+"@textlint/ast-node-types@npm:^16.1.2":
+  version: 16.2.2
+  resolution: "@textlint/ast-node-types@npm:16.2.2"
+  checksum: 10c0/55bef18cb1efb0d9fc9a28d93ab85affb55ad7b02fa87ea786ab02e74365ad3cb13d39b762b561b5e7d0ba64d20186587e86c5ffafb0ed3bdec132311722afa9
   languageName: node
   linkType: hard
 
@@ -4547,7 +4554,7 @@ __metadata:
     "@babel/eslint-parser": "npm:7.29.20"
     "@next/eslint-plugin-next": "npm:16.3.0"
     "@playwright/test": "npm:1.62.1"
-    "@textlint-ja/textlint-rule-preset-ai-writing": "npm:1.7.0"
+    "@textlint-ja/textlint-rule-preset-ai-writing": "npm:1.7.2"
     "@typescript-eslint/eslint-plugin": "npm:8.66.0"
     "@typescript-eslint/parser": "npm:8.66.0"
     eslint: "npm:10.8.0"
@@ -8038,7 +8045,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"kuromojin@npm:^3.0.0, kuromojin@npm:^3.0.1":
+"kuromojin@npm:^3.0.0":
   version: 3.0.1
   resolution: "kuromojin@npm:3.0.1"
   dependencies:
@@ -8046,6 +8053,13 @@ __metadata:
     kuromoji: "npm:0.1.2"
     lru_map: "npm:^0.4.1"
   checksum: 10c0/9ea7e99cafd2e64fb58a7c620228735db8efeb68c76d189122a07c509d777bc96a15a3ef98ae0f0137becb0bc14cfd0ac012088a7db46feb80b0827f5699451a
+  languageName: node
+  linkType: hard
+
+"kuromojin@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "kuromojin@npm:3.1.0"
+  checksum: 10c0/0acbd30fed89540bae5aa6390cbc0f5e3d738451b83371fb737a70445e6e3b599555089cdbccd942e4b3a886cab66cca20848f7685d958a8c4bb5fa873c2e331
   languageName: node
   linkType: hard
 
@@ -11762,6 +11776,18 @@ __metadata:
     structured-source: "npm:^4.0.0"
     unified: "npm:^8.4.0"
   checksum: 10c0/5e14a1060aec8519c83f8a277f15dc7dbc64f89d569d6e5e6c96b05f844d27ece6a323b315ec0894d955f0689296668d96b5c5f0cb1281a72b02d3ed6750f1cf
+  languageName: node
+  linkType: hard
+
+"textlint-util-to-string@npm:^3.3.6":
+  version: 3.3.6
+  resolution: "textlint-util-to-string@npm:3.3.6"
+  dependencies:
+    "@textlint/ast-node-types": "npm:^16.1.2"
+    rehype-parse: "npm:^6.0.1"
+    structured-source: "npm:^4.0.0"
+    unified: "npm:^8.4.0"
+  checksum: 10c0/04866ece3aba79fc3954a7b37393ca3b608fe74e94576d736e4a10bc97d994a98cdae0131019d4bfc9642ee02d1636e73767b6b72ad91f18925ce0761dee917a
   languageName: node
   linkType: hard
 
