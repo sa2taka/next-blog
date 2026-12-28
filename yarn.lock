@@ -7071,11 +7071,11 @@ __metadata:
   linkType: hard
 
 "image-size@npm:^2.0.0":
-  version: 2.0.2
-  resolution: "image-size@npm:2.0.2"
+  version: 2.4.0
+  resolution: "image-size@npm:2.4.0"
   bin:
     image-size: bin/image-size.js
-  checksum: 10c0/f09dd0f7cf8511cd20e4f756bdb5a7cb6d2240de3323f41bde266bed8373392a293892bf12e907e2995f52833fd88dd27cf6b1a52ab93968afc716cb78cd7b79
+  checksum: 10c0/68a1dbe6b58c63744045faa4bfbb85fdce930e6e7f70c6538f07f1ba7b65f85ab0b5e3419ef75f90c59ed21dcda55f6bad88cdfd9f70a228f35f1933059dd6ac
   languageName: node
   linkType: hard
 
