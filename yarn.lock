@@ -2213,6 +2213,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@next/eslint-plugin-next@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/eslint-plugin-next@npm:16.5.3"
+  dependencies:
+    "@eslint-community/eslint-utils": "npm:4.9.1"
+    fast-glob: "npm:3.3.1"
+  checksum: 10c0/b58bc4dbf04cb6e73692e1176625933c51292adc33d0ffbe2296894507785c7bbbf12f491a8818f6cf5755f16d95805dcbb465699c18c76d65a3cb0ff87ebb30
+  languageName: node
+  linkType: hard
+
 "@next/swc-darwin-arm64@npm:16.3.0":
   version: 16.3.0
   resolution: "@next/swc-darwin-arm64@npm:16.3.0"
@@ -4552,7 +4562,7 @@ __metadata:
   dependencies:
     "@babel/core": "npm:7.29.21"
     "@babel/eslint-parser": "npm:7.29.20"
-    "@next/eslint-plugin-next": "npm:16.3.0"
+    "@next/eslint-plugin-next": "npm:16.5.3"
     "@playwright/test": "npm:1.62.1"
     "@textlint-ja/textlint-rule-preset-ai-writing": "npm:1.7.2"
     "@typescript-eslint/eslint-plugin": "npm:8.66.0"
