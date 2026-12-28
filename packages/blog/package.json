@@ -47,7 +47,7 @@
     "html-to-text": "10.0.1",
     "nodemon": "3.1.14",
     "npm-watch": "0.13.0",
-    "tsx": "4.23.9",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
   "repository": {
