@@ -3653,6 +3653,7 @@ __metadata:
     imagemin-mozjpeg: "npm:^10.0.0"
     imagemin-pngquant: "npm:^10.0.0"
     imagemin-webp: "npm:^8.0.0"
+    katex: "npm:0.16.0"
     markdown-it: "npm:^14.0.0"
     markdown-it-container: "npm:^4.0.0"
     markdown-it-footnote: "npm:^4.0.0"
@@ -4169,6 +4170,13 @@ __metadata:
   version: 2.20.3
   resolution: "commander@npm:2.20.3"
   checksum: 10c0/74c781a5248c2402a0a3e966a0a2bba3c054aad144f5c023364be83265e796b20565aa9feff624132ff629aa64e16999fa40a743c10c12f7c61e96a794b99288
+  languageName: node
+  linkType: hard
+
+"commander@npm:^8.0.0":
+  version: 8.3.0
+  resolution: "commander@npm:8.3.0"
+  checksum: 10c0/8b043bb8322ea1c39664a1598a95e0495bfe4ca2fad0d84a92d7d1d8d213e2a155b441d2470c8e08de7c4a28cf2bc6e169211c49e1b21d9f7edc6ae4d9356060
   languageName: node
   linkType: hard
 
@@ -7405,6 +7413,17 @@ __metadata:
   version: 4.0.1
   resolution: "junk@npm:4.0.1"
   checksum: 10c0/091117a5dcf65b19a3e4b8506d95d6ab152b5b5fe6f10e8998de950b0f9d689f14d9b63bb07863b8c86c18511fd1b9a21e9a16e686246436558338ed2e8a4548
+  languageName: node
+  linkType: hard
+
+"katex@npm:0.16.0":
+  version: 0.16.0
+  resolution: "katex@npm:0.16.0"
+  dependencies:
+    commander: "npm:^8.0.0"
+  bin:
+    katex: cli.js
+  checksum: 10c0/55be5cc57789294096ed6a96f467f6069a9fbd56fd53b8f176b07207c797a9b41f8b525e707e469f78e1f98d5d7be9f102b9c5c10f0dcb917753717c70eac0d2
   languageName: node
   linkType: hard
 

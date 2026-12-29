@@ -27,6 +27,10 @@ export default defineConfig({
   site: BASE_URL,
   outDir: './out',
   trailingSlash: 'always',
+  build: {
+    // CSS は全体でも圧縮後 5KB 未満なので、描画を止める往復をなくすことを優先する
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       changefreq: 'monthly',

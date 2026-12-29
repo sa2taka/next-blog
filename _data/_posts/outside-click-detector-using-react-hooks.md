@@ -49,7 +49,7 @@ export function useOutsideClickDetector(
 
 # 使い方
 
-<iframe height="465" style="width: 100%;" scrolling="no" title="OutsideClickDetectorWithReactHooks" src="https://codepen.io/sa2taka/embed/preview/jOqJpVz?height=265&theme-id=dark&default-tab=js,result" frameborder="no" loading="lazy" allowtransparency="true" allowfullscreen="true">
+<iframe height="465" style="width: 100%;" scrolling="no" title="OutsideClickDetectorWithReactHooks" src="https://codepen.io/sa2taka/embed/preview/jOqJpVz?height=265&theme-id=dark&default-tab=js,result" frameborder="no" loading="lazy" credentialless allowtransparency="true" allowfullscreen="true">
   See the Pen <a href='https://codepen.io/sa2taka/pen/jOqJpVz'>OutsideClickDetectorWithReactHooks</a> by sa2taka
   (<a href='https://codepen.io/sa2taka'>@sa2taka</a>) on <a href='https://codepen.io'>CodePen</a>.
 </iframe>

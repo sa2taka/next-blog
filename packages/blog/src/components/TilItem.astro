@@ -12,7 +12,7 @@ const { til } = Astro.props;
 const createdAt = new Date(til.createdAt);
 ---
 
-<li class="til-item">
+<article class="til-item">
   <div class="til-item__meta">
     <time class="til-item__date" datetime={formatDateForMachine(createdAt)}>
       {formatDate(createdAt)}
@@ -23,4 +23,4 @@ const createdAt = new Date(til.createdAt);
     <a href={`/til/${til.slug}/`} class="til-item__title">{til.title}</a>
   </h2>
   <MarkdownBody rawHtml={til.rawHtml} />
-</li>
+</article>

@@ -82,7 +82,6 @@
 .post-body img,
 .post-body source[type='image/webp'] {
   display: block;
-  width: auto;
   max-width: min(100%, 800px);
   height: auto;
   max-height: 640px;
@@ -138,6 +137,14 @@
   margin-bottom: 16px;
 }
 
+/* 指でも押せる大きさを確保する */
+.post-body .footnote-backref {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  text-align: center;
+}
+
 .post-body code {
   margin: auto auto 1.5em;
   word-wrap: normal;
@@ -158,7 +165,7 @@
 
 .post-body code .token.prompt {
   user-select: none;
-  color: #777;
+  color: #949494;
 }
 
 .post-body a {
@@ -355,7 +362,7 @@
 }
 
 .post-body .github-code-block .line-numbers {
-  color: #717881;
+  color: #8f959d;
   display: flex;
   flex-direction: column;
   min-width: 5em;
@@ -443,7 +450,7 @@
 }
 
 .prism-theme .namespace {
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .prism-theme .token.comment,
@@ -487,7 +494,7 @@
 .prism-theme .token.url,
 .prism-theme .language-css .token.string,
 .prism-theme .style .token.string {
-  color: #a67f59;
+  color: #b18e6d;
   background: #282c34;
 }
 
@@ -521,7 +528,7 @@
 }
 
 .prism-theme .token.interpolation {
-  color: #e06c75;
+  color: #e2747d;
 }
 
 .prism-theme pre[data-line] {

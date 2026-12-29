@@ -157,11 +157,6 @@ test('katex formula appearance stays within the visual baseline', async ({
 
   const formula = page.locator('.katex-display').first();
   await expect(formula).toBeVisible({ timeout: 15_000 });
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('link')].some(
-      (link) => link.href.includes('katex.min.css') && link.sheet !== null
-    )
-  );
   await page.evaluate(async () => {
     await document.fonts.ready;
   });

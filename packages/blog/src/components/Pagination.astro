@@ -27,7 +27,12 @@ const pageLink = (page: number) =>
     {
       !isFirstPage ? (
         <li class="pagination__item">
-          <Button icon xSmall href={pageLink(currentPage - 1)}>
+          <Button
+            icon
+            xSmall
+            href={pageLink(currentPage - 1)}
+            aria-label="前のページ"
+          >
             <Icon name="chevronLeft" />
           </Button>
         </li>
@@ -53,7 +58,12 @@ const pageLink = (page: number) =>
     {
       !isLastPage ? (
         <li class="pagination__item">
-          <Button icon xSmall href={pageLink(currentPage + 1)}>
+          <Button
+            icon
+            xSmall
+            href={pageLink(currentPage + 1)}
+            aria-label="次のページ"
+          >
             <Icon name="chevronRight" />
           </Button>
         </li>
