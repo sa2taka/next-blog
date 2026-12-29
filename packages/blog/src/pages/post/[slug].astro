@@ -3,6 +3,7 @@ import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
 import PostArea from '@blog/components/PostArea.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { generatePostBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
+import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
 import { fetchAllPost } from '@blog/libs/dataFetcher';
 import { generateIndices } from '@blog/libs/generateIndices';
 import { markdown } from '@blog/libs/markdown';
@@ -27,7 +28,7 @@ const { post } = Astro.props;
 const rawBodyHtml = markdown.render(post.body);
 const postIndex = generateIndices(post.body);
 const breadcrumbsList = generatePostBreadcrumbsList(post);
-const meta = articlePageMeta(post, post.description);
+const meta = articlePageMeta(post, post.description || bodyExcerpt(post.body));
 ---
 
 <BaseLayout

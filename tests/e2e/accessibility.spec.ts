@@ -38,3 +38,17 @@ test('footnote back link is at least 24px square', async ({ page }) => {
   expect(box?.width).toBeGreaterThanOrEqual(24);
   expect(box?.height).toBeGreaterThanOrEqual(24);
 });
+
+test('til description is plain text without markup from the note', async ({
+  page,
+}) => {
+  await page.goto('/til/2025-02-02-get-comment-eslint/');
+
+  const description = page.locator('meta[name="description"]');
+
+  await expect(description).toHaveAttribute(
+    'content',
+    /^useEffect に必ずコメント/
+  );
+  await expect(description).not.toHaveAttribute('content', /[<`]/);
+});
