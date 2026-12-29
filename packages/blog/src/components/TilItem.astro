@@ -20,7 +20,9 @@ const createdAt = new Date(til.createdAt);
     <span>{til.category}</span>
   </div>
   <h2>
-    <a href={`/til/${til.slug}/`} class="til-item__title">{til.title}</a>
+    <a href={`/til/${til.slug}/`} class="til-item__title">
+      {til.title}
+    </a>
   </h2>
   <MarkdownBody rawHtml={til.rawHtml} />
 </article>

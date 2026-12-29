@@ -1,4 +1,4 @@
-const loadCjsCompatibleModule = async <T>(path: string) => {
+const loadCjsCompatibleModule = async <T,>(path: string) => {
   const mod = (await import(path)) as T & { default?: T };
   return mod.default ?? mod;
 };
@@ -84,7 +84,7 @@ const count = (text: string): CountResult => {
 type Content = {
   body: string;
   title: string;
-  createdAt: string;
+  createdAt: number;
   type: string;
   category: string;
 };
@@ -92,7 +92,7 @@ type Content = {
 const allItems = [
   ...posts.map((v) => ({ ...v, type: 'post', category: v.category.slug })),
   ...tils.map((v) => ({ ...v, type: 'til', category: v.category })),
-].sort(
+].toSorted(
   (a: Content, b: Content) =>
     new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
 );

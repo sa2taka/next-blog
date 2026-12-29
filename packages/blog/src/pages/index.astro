@@ -11,7 +11,17 @@ const count = await fetchPostsCount();
 ---
 
 <BaseLayout>
-  <Pagination baseUrl="/page" currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/page"
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
   <Posts posts={posts} />
-  <Pagination baseUrl="/page" currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/page"
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
 </BaseLayout>

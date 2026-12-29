@@ -1,7 +1,7 @@
 name: 'yarn build'
 description: ''
 runs:
-  using: "composite"
+  using: 'composite'
   steps:
     - name: yarn build
       env:

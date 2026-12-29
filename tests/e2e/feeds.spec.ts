@@ -39,7 +39,9 @@ test('when TILs share a date, rss feed should list them by descending file name'
 }) => {
   const body = await readOkBody(request, '/rss.xml');
 
-  const listed = [...body.matchAll(/<link>[^<]+\/til\/(2024-09-06-[^<]+)<\/link>/g)];
+  const listed = [
+    ...body.matchAll(/<link>[^<]+\/til\/(2024-09-06-[^<]+)<\/link>/g),
+  ];
   expect(listed.map((match) => match[1])).toEqual([
     '2024-09-06-docker-run-mount',
     '2024-09-06-docker-multi-stage-build',

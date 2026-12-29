@@ -1,19 +1,7 @@
 {
-  "cSpell.words": [
-    "Contentful",
-    "tils"
-  ],
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  "cSpell.words": ["Contentful", "tils"],
+  "[astro][css][javascript][json][jsonc][typescript][yaml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "typescript.tsdk": "node_modules/typescript/lib",
   "github.copilot.enable": {
@@ -22,5 +10,5 @@
   "[markdown]": {},
   "markdown.copyFiles.destination": {
     "/_data/**/*.md": "/_data/_images/${fileName}"
-  },
+  }
 }

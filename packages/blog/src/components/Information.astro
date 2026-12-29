@@ -25,9 +25,15 @@ const updatedAt = new Date(post.updatedAt);
 
   <h1 class="information__title">{post.title}</h1>
   <p class="information__date">
-    作成日: <time datetime={formatDateForMachine(createdAt)}>{formatDateWithDay(createdAt)}</time>
+    作成日:{' '}
+    <time datetime={formatDateForMachine(createdAt)}>
+      {formatDateWithDay(createdAt)}
+    </time>
   </p>
   <p class="information__date">
-    更新日: <time datetime={formatDateForMachine(updatedAt)}>{formatDateWithDay(updatedAt)}</time>
+    更新日:{' '}
+    <time datetime={formatDateForMachine(updatedAt)}>
+      {formatDateWithDay(updatedAt)}
+    </time>
   </p>
 </div>

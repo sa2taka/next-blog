@@ -56,27 +56,32 @@ const isDefaultOgImage = ogImageUrl === DEFAULT_OG_IMAGE;
     <meta property="og:type" content={ogType} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:secure_url" content={ogImageUrl} />
-    {
-      isDefaultOgImage && (
-        <>
-          <meta property="og:image:type" content={DEFAULT_OG_IMAGE_TYPE} />
-          <meta property="og:image:width" content={DEFAULT_OG_IMAGE_WIDTH.toString()} />
-          <meta property="og:image:height" content={DEFAULT_OG_IMAGE_HEIGHT.toString()} />
-        </>
-      )
-    }
+    {isDefaultOgImage && (
+      <>
+        <meta property="og:image:type" content={DEFAULT_OG_IMAGE_TYPE} />
+        <meta
+          property="og:image:width"
+          content={DEFAULT_OG_IMAGE_WIDTH.toString()}
+        />
+        <meta
+          property="og:image:height"
+          content={DEFAULT_OG_IMAGE_HEIGHT.toString()}
+        />
+      </>
+    )}
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={OG_LOCALE} />
     <meta property="og:site_name" content={BLOG_TITLE} />
     <meta property="og:url" content={pageUrl} />
-    {
-      article && (
-        <>
-          <meta property="article:published_time" content={article.publishedTime} />
-          <meta property="article:modified_time" content={article.modifiedTime} />
-        </>
-      )
-    }
+    {article && (
+      <>
+        <meta
+          property="article:published_time"
+          content={article.publishedTime}
+        />
+        <meta property="article:modified_time" content={article.modifiedTime} />
+      </>
+    )}
     <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
@@ -85,29 +90,38 @@ const isDefaultOgImage = ogImageUrl === DEFAULT_OG_IMAGE;
     <meta name="twitter:site" content={TWITTER_SITE} />
     {article && <meta name="twitter:creator" content={TWITTER_SITE} />}
     <link rel="canonical" href={pageUrl} />
-    {
-      jsonLd && (
-        <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-      )
-    }
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/icon-72x72.png" />
-    <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png" />
-    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="/icons/icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/icons/icon-152x152.png"
+    />
     <meta name="theme-color" content="#009688" />
-    {
-      katex && (
-        <style is:inline set:html={katexCss} />
-      )
-    }
+    {katex && <style is:inline set:html={katexCss} />}
 
     <!-- 初回ペイント前に保存済みテーマを反映し、画面のフラッシュを防ぐ -->
     <script is:inline>
       try {
         if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.classList.replace('theme--dark', 'theme--light');
+          document.documentElement.classList.replace(
+            'theme--dark',
+            'theme--light'
+          );
         }
       } catch (e) {
         // localStorage が使えない環境では既定のダークテーマのままにする

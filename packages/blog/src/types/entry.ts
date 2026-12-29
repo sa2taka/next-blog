@@ -40,7 +40,7 @@ export const postSchema = z.object({
   createdAt: z.number(),
   updatedAt: z.number(),
   ogImage: z.string().optional(),
-});;
+});
 
 export type Post = z.infer<typeof postSchema>;
 
@@ -53,7 +53,7 @@ export const tilSchema = z.object({
   createdAt: z.number(),
   updatedAt: z.number(),
   ogImage: z.string().optional(),
-});;
+});
 
 export type Til = z.infer<typeof tilSchema>;
 export type TilWithRawHtml = Til & { rawHtml: string };

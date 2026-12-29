@@ -8,18 +8,12 @@
       "```$2",
       "$3",
       "```",
-      "</div></details>"
-    ]
+      "</div></details>",
+    ],
   },
   "category": {
     "prefix": "new-category",
-    "body": [
-      "---",
-      "layout: category",
-      "name:   $1",
-      "sort:   $2",
-      "---"
-    ]
+    "body": ["---", "layout: category", "name:   $1", "sort:   $2", "---"],
   },
   "post": {
     "prefix": "new-post",
@@ -38,14 +32,12 @@
       "  $4 ",
       "---",
       "",
-      "$5"
-    ]
+      "$5",
+    ],
   },
   "current-date": {
     "prefix": "current-data",
-    "body": [
-      "$CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE"
-    ]
+    "body": ["$CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE"],
   },
   "til": {
     "prefix": "til",

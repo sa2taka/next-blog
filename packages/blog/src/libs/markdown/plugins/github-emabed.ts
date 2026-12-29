@@ -5,7 +5,7 @@ import { DATA_ROOT } from '@blog/libs/projectRoot';
 import prism from '@blog/libs/prism';
 import crypto from 'crypto';
 import fs from 'fs';
-import path from 'path';
+import { dirname, extname, join } from 'path';
 
 // fetchSyncの同時実行数を制限するための設定
 const FETCH_SYNC_INTERVAL = 100; // ミリ秒
@@ -16,7 +16,7 @@ const MAX_CONCURRENT_FETCHES = 1; // 同時に実行可能なfetchSyncの最大�
 let currentFetchCount = 0;
 
 // キャッシュディレクトリのパス
-const CACHE_DIR = path.join(DATA_ROOT, '_caches', 'github');
+const CACHE_DIR = join(DATA_ROOT, '_caches', 'github');
 
 const generateHashFromUrl = (url: string): string => {
   return crypto.createHash('sha256').update(url).digest('hex');
@@ -24,7 +24,7 @@ const generateHashFromUrl = (url: string): string => {
 
 const getCacheFilePath = (url: string): string => {
   const hash = generateHashFromUrl(url);
-  return path.join(CACHE_DIR, `${hash}.json`);
+  return join(CACHE_DIR, `${hash}.json`);
 };
 
 const cacheExists = (url: string): boolean => {
@@ -54,7 +54,7 @@ const readFromCache = (url: string): GitHubEmbedCache | null => {
     const cacheData = fs.readFileSync(cacheFilePath, 'utf-8');
     return JSON.parse(cacheData) as GitHubEmbedCache;
   } catch (error) {
-    console.error(`[GitHub Embed] Failed to read from cache: ${error}`);
+    console.error('[GitHub Embed] Failed to read from cache:', error);
     return null;
   }
 };
@@ -62,11 +62,11 @@ const readFromCache = (url: string): GitHubEmbedCache | null => {
 const writeToCache = (url: string, data: GitHubEmbedCache): boolean => {
   try {
     const cacheFilePath = getCacheFilePath(url);
-    fs.mkdirSync(path.dirname(cacheFilePath), { recursive: true });
+    fs.mkdirSync(dirname(cacheFilePath), { recursive: true });
     fs.writeFileSync(cacheFilePath, JSON.stringify(data, null, 2), 'utf-8');
     return true;
   } catch (error) {
-    console.error(`[GitHub Embed] Failed to write to cache: ${error}`);
+    console.error('[GitHub Embed] Failed to write to cache:', error);
     return false;
   }
 };
@@ -115,7 +115,9 @@ const parseGitHubBlobUrl = (permalink: string): ParsedGitHubBlobUrl => {
   const [owner, repo, , ref, ...filePathSegments] = segments;
 
   if (filePathSegments.length === 0) {
-    throw new Error(`GitHub blob URL does not contain a file path: ${permalink}`);
+    throw new Error(
+      `GitHub blob URL does not contain a file path: ${permalink}`
+    );
   }
 
   return {
@@ -127,7 +129,7 @@ const parseGitHubBlobUrl = (permalink: string): ParsedGitHubBlobUrl => {
 };
 
 const detectLanguageFromFilePath = (filePath: string): string => {
-  const extension = path.extname(filePath).slice(1).toLowerCase();
+  const extension = extname(filePath).slice(1).toLowerCase();
 
   const languageByExtension: Record<string, string> = {
     cjs: 'javascript',
@@ -305,7 +307,7 @@ export const githubPermaLinkEmbedPlugin = (md: MarkdownIt) => {
     try {
       data = fetchPermalink(url);
     } catch (error) {
-      console.error(`[GitHub Embed] Failed to expand permalink ${url}: ${error}`);
+      console.error(`[GitHub Embed] Failed to expand permalink ${url}:`, error);
       return defaultTextRender(tokens, idx, options, env, self);
     }
 
@@ -328,11 +330,10 @@ export const githubPermaLinkEmbedPlugin = (md: MarkdownIt) => {
   // NOTE: linkifyで付与されるリンクを無効化する
   const defaultLinkOpenRender =
     md.renderer.rules.link_open ||
-    function (tokens, idx, options, env, self) {
+    function (tokens, idx, options, _env, self) {
       return self.renderToken(tokens, idx, options);
     };
 
-  // @ts-ignore
   md.renderer.rules.link_open = (...[tokens, idx, options, env, self]) => {
     if (tokens[idx].markup !== 'linkify') {
       return defaultLinkCloseRender(tokens, idx, options, env, self);
@@ -347,11 +348,10 @@ export const githubPermaLinkEmbedPlugin = (md: MarkdownIt) => {
 
   const defaultLinkCloseRender =
     md.renderer.rules.link_close ||
-    function (tokens, idx, options, env, self) {
+    function (tokens, idx, options, _env, self) {
       return self.renderToken(tokens, idx, options);
     };
 
-  // @ts-ignore
   md.renderer.rules.link_close = (...[tokens, idx, options, env, self]) => {
     if (tokens[idx].markup !== 'linkify') {
       return defaultLinkCloseRender(tokens, idx, options, env, self);

@@ -38,8 +38,18 @@ const baseUrl = `/category/${category.slug}`;
 
 <BaseLayout title={`${category.name} カテゴリ ${page} ページ目`} noindex>
   <Breadcrumbs list={breadcrumbsList} />
-  <Pagination baseUrl={baseUrl} currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl={baseUrl}
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
   <h2 class="page-title">{category.name}</h2>
   <Posts posts={posts} />
-  <Pagination baseUrl={baseUrl} currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl={baseUrl}
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
 </BaseLayout>

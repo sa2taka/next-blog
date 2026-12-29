@@ -20,7 +20,9 @@ const createdAt = new Date(post.createdAt);
       {post.category.name}
     </AnimationLink>
   </span>
-  <a href={`/post/${post.slug}/`} class="post-item__title">{post.title}</a>
+  <a href={`/post/${post.slug}/`} class="post-item__title">
+    {post.title}
+  </a>
   <time class="post-item__date" datetime={formatDateForMachine(createdAt)}>
     {formatDate(createdAt)}
   </time>

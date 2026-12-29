@@ -11,11 +11,9 @@ const { tils } = Astro.props;
 ---
 
 <ul class="tils">
-  {
-    tils.map((til) => (
-      <li class="tils__item">
-        <TilItem til={til} />
-      </li>
-    ))
-  }
+  {tils.map((til) => (
+    <li class="tils__item">
+      <TilItem til={til} />
+    </li>
+  ))}
 </ul>

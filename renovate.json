@@ -1,88 +1,50 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
-    ":automergeAll"
-  ],
+  "extends": ["config:best-practices", ":automergeAll"],
   "timezone": "Asia/Tokyo",
   "platformAutomerge": false,
-  "labels": [
-    "renovate"
-  ],
+  "labels": ["renovate"],
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": [
-        "/^\\.github/actions/.+\\.ya?ml$/"
-      ],
-      "matchStrings": [
-        "corepack@(?<currentValue>[\\d.]+)"
-      ],
+      "managerFilePatterns": ["/^\\.github/actions/.+\\.ya?ml$/"],
+      "matchStrings": ["corepack@(?<currentValue>[\\d.]+)"],
       "depNameTemplate": "corepack",
       "datasourceTemplate": "npm"
     }
   ],
   "packageRules": [
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "addLabels": [
-        "major"
-      ]
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
     },
     {
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "addLabels": [
-        "minor"
-      ]
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["minor"]
     },
     {
-      "matchUpdateTypes": [
-        "patch"
-      ],
-      "addLabels": [
-        "patch"
-      ]
+      "matchUpdateTypes": ["patch"],
+      "addLabels": ["patch"]
     },
     {
-      "matchDepTypes": [
-        "devDependencies"
-      ],
-      "addLabels": [
-        "devDependencies"
-      ]
+      "matchDepTypes": ["devDependencies"],
+      "addLabels": ["devDependencies"]
     },
     {
-      "matchDepTypes": [
-        "dependencies"
-      ],
-      "addLabels": [
-        "dependencies"
-      ]
+      "matchDepTypes": ["dependencies"],
+      "addLabels": ["dependencies"]
     },
     {
       "groupName": "type dependencies",
-      "matchPackageNames": [
-        "/^@types//"
-      ]
+      "matchPackageNames": ["/^@types//"]
     },
     {
       "groupName": "linters",
-      "matchPackageNames": [
-        "/^eslint/",
-        "/^@typescript-eslint/",
-        "/prettier/"
-      ]
+      "matchPackageNames": ["/^oxlint/", "/^oxfmt$/"]
     },
     {
       "groupName": "node.js",
-      "matchPackageNames": [
-        "node",
-        "@types/node"
-      ]
+      "matchPackageNames": ["node", "@types/node"]
     }
   ]
 }

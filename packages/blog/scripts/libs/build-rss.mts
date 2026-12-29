@@ -1,7 +1,7 @@
 import RSS from 'rss';
 import { convert } from 'html-to-text';
 
-const loadCjsCompatibleModule = async <T>(path: string) => {
+const loadCjsCompatibleModule = async <T,>(path: string) => {
   const mod = (await import(path)) as T & { default?: T };
   return mod.default ?? mod;
 };
@@ -26,29 +26,25 @@ export async function generatePostFeed() {
     feed_url: `${BASE_URL}/rss.xml`,
   });
 
-  posts.forEach((post) => {
-    rss.item({
-      title: post.title || post.slug,
-      description: post.description,
-      date: new Date(post.createdAt),
-      url: `${BASE_URL}/post/${post.slug}`,
-      categories: ['Post'],
-    });
-  });
+  const postItems = posts.map((post) => ({
+    title: post.title || post.slug,
+    description: post.description,
+    date: new Date(post.createdAt),
+    url: `${BASE_URL}/post/${post.slug}`,
+    categories: ['Post'],
+  }));
 
-  tils.forEach((til) => {
-    rss.item({
-      title: til.title || til.slug,
-      description: extractDescriptionFromBody(til.body),
-      date: new Date(til.createdAt),
-      url: `${BASE_URL}/til/${til.slug}`,
-      categories: ['TIL'],
-    });
-  });
+  const tilItems = tils.map((til) => ({
+    title: til.title || til.slug,
+    description: extractDescriptionFromBody(til.body),
+    date: new Date(til.createdAt),
+    url: `${BASE_URL}/til/${til.slug}`,
+    categories: ['TIL'],
+  }));
 
-  rss.items.sort((a, b) => {
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
+  [...postItems, ...tilItems]
+    .toSorted((a, b) => b.date.getTime() - a.date.getTime())
+    .forEach((item) => rss.item(item));
 
   return rss.xml();
 }

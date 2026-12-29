@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "ignorePatterns": [
+    // 記事は textlint で検査する。整形すると公開済みの本文まで書き換わる
+    "_data/**",
+    // コミットしない作業メモ
+    "tmp/**"
+  ]
+}

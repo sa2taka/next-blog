@@ -3,7 +3,11 @@ import Pagination from '@blog/components/Pagination.astro';
 import Posts from '@blog/components/Posts.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { POSTS_LIMIT } from '@blog/libs/const';
-import { fetchAllPost, fetchPosts, fetchPostsCount } from '@blog/libs/dataFetcher';
+import {
+  fetchAllPost,
+  fetchPosts,
+  fetchPostsCount,
+} from '@blog/libs/dataFetcher';
 
 export async function getStaticPaths() {
   const posts = await fetchAllPost();
@@ -20,7 +24,17 @@ const count = await fetchPostsCount();
 ---
 
 <BaseLayout title={`${page} ページ目`} noindex>
-  <Pagination baseUrl="/page" currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/page"
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
   <Posts posts={posts} />
-  <Pagination baseUrl="/page" currentPage={page} limit={POSTS_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/page"
+    currentPage={page}
+    limit={POSTS_LIMIT}
+    postsCount={count}
+  />
 </BaseLayout>

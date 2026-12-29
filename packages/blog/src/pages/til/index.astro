@@ -19,8 +19,18 @@ const breadcrumbsList = generateTilsBreadcrumbsList();
 
 <BaseLayout title="TIL">
   <Breadcrumbs list={breadcrumbsList} />
-  <Pagination baseUrl="/til/page" currentPage={page} limit={TIL_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/til/page"
+    currentPage={page}
+    limit={TIL_LIMIT}
+    postsCount={count}
+  />
   <div class="page-title">TIL</div>
   <Tils tils={tils} />
-  <Pagination baseUrl="/til/page" currentPage={page} limit={TIL_LIMIT} postsCount={count} />
+  <Pagination
+    baseUrl="/til/page"
+    currentPage={page}
+    limit={TIL_LIMIT}
+    postsCount={count}
+  />
 </BaseLayout>
