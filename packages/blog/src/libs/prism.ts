@@ -17,5 +17,6 @@ import 'prismjs/components/prism-yaml';
 import 'prismjs/components/prism-xml-doc';
 import 'prismjs/components/prism-sql';
 import 'prismjs/components/prism-docker';
+import 'prismjs/components/prism-c';
 
 export default Prism;
