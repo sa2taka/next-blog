@@ -30,7 +30,7 @@
     "eslint-plugin-import": "2.32.0",
     "prettier": "3.10.3",
     "serve": "14.2.8",
-    "textlint": "15.8.0",
+    "textlint": "16.2.3",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-rule-no-dead-link": "6.2.3",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
