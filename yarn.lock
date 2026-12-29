@@ -2250,13 +2250,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/katex@npm:0.16.8":
-  version: 0.16.8
-  resolution: "@types/katex@npm:0.16.8"
-  checksum: 10c0/0661609353f4f5e62bd2dc78da99e842761c6474b19f2268b195bbe9dbf20e6f766a31155d79eec2e7c3eff4e7eba4b30f4f519e9c6a11c75bb45e257a2ddb69
-  languageName: node
-  linkType: hard
-
 "@types/keyv@npm:^3.1.1":
   version: 3.1.4
   resolution: "@types/keyv@npm:3.1.4"
@@ -2936,7 +2929,6 @@ __metadata:
     "@emnapi/runtime": "npm:1.11.3"
     "@iktakahiro/markdown-it-katex": "npm:^4.0.1"
     "@types/html-to-text": "npm:9.0.4"
-    "@types/katex": "npm:0.16.8"
     "@types/node": "npm:26.6.12"
     "@types/prismjs": "npm:1.26.6"
     "@types/rss": "npm:0.0.32"
@@ -2950,7 +2942,7 @@ __metadata:
     imagemin-mozjpeg: "npm:^10.0.0"
     imagemin-pngquant: "npm:^10.0.0"
     imagemin-webp: "npm:^8.0.0"
-    katex: "npm:0.16.0"
+    katex: "npm:0.19.4"
     markdown-it: "npm:^15.0.0"
     markdown-it-container: "npm:^4.0.0"
     markdown-it-footnote: "npm:^4.0.0"
@@ -3404,17 +3396,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"commander@npm:^15.0.0":
+  version: 15.1.0
+  resolution: "commander@npm:15.1.0"
+  checksum: 10c0/dd1013291d3e8779c726313616fa23174abc962182d0894ac73017c55d8b1ffe4a72401d91a1173974050536576896dc5279db07d37f929dbad469a16a12c54e
+  languageName: node
+  linkType: hard
+
 "commander@npm:^2.19.0, commander@npm:^2.8.1":
   version: 2.20.3
   resolution: "commander@npm:2.20.3"
   checksum: 10c0/74c781a5248c2402a0a3e966a0a2bba3c054aad144f5c023364be83265e796b20565aa9feff624132ff629aa64e16999fa40a743c10c12f7c61e96a794b99288
-  languageName: node
-  linkType: hard
-
-"commander@npm:^8.0.0":
-  version: 8.3.0
-  resolution: "commander@npm:8.3.0"
-  checksum: 10c0/8b043bb8322ea1c39664a1598a95e0495bfe4ca2fad0d84a92d7d1d8d213e2a155b441d2470c8e08de7c4a28cf2bc6e169211c49e1b21d9f7edc6ae4d9356060
   languageName: node
   linkType: hard
 
@@ -6204,14 +6196,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.16.0":
-  version: 0.16.0
-  resolution: "katex@npm:0.16.0"
+"katex@npm:0.19.4":
+  version: 0.19.4
+  resolution: "katex@npm:0.19.4"
   dependencies:
-    commander: "npm:^8.0.0"
+    commander: "npm:^15.0.0"
   bin:
     katex: cli.js
-  checksum: 10c0/55be5cc57789294096ed6a96f467f6069a9fbd56fd53b8f176b07207c797a9b41f8b525e707e469f78e1f98d5d7be9f102b9c5c10f0dcb917753717c70eac0d2
+  checksum: 10c0/f6c63874ad7063725347999b2a67cb6a982c3cbb6b6d4a9c929aaea133c299a935ffeb534927fce030cc5eb01ccfaf15f3a6e6818897b0014e42f927d29856ee
   languageName: node
   linkType: hard
 

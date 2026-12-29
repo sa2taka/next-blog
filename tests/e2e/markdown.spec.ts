@@ -92,3 +92,26 @@ test('a YouTube player opened from the thumbnail is allowed to autoplay', async 
 
   await expect(embed.getByText('autoplay: true')).toBeVisible();
 });
+
+test('when letters directly follow an inline formula, should render the formula', async ({
+  page,
+}) => {
+  await page.goto('/post/digital-signature-alrgorithm/');
+
+  // 原稿は「$p$: $L$bitの長さの素数。モジュラ（$\bmod p$）として利用される」
+  const item = page
+    .getByRole('listitem')
+    .filter({ hasText: 'bitの長さの素数。モジュラ' });
+
+  await expect(item.getByRole('math')).toHaveCount(3);
+});
+
+test('when a display formula directly follows a list item, should render the formula', async ({
+  page,
+}) => {
+  await page.goto('/post/rsa-public-key-cryptosystem/');
+
+  await expect(
+    page.getByRole('math').filter({ hasText: 'D(E(M))' })
+  ).toHaveCount(1);
+});
