@@ -10,7 +10,11 @@ runs:
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: ${{ env.NODE_VERSION }}
-    - run: corepack enable
+    # Node.js は 25 から Corepack を同梱していない
+    - name: Install Corepack
+      run: |
+        npm install --global corepack@0.37.0
+        corepack enable
       shell: bash
     # Corepack有効後でないとyarn cacheを動作させられないため、setup-nodeを2回実行している
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

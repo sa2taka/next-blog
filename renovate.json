@@ -7,6 +7,19 @@
   "labels": [
     "renovate"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/actions/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "corepack@(?<currentValue>[\\d.]+)"
+      ],
+      "depNameTemplate": "corepack",
+      "datasourceTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
