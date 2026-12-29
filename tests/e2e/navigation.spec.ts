@@ -102,3 +102,13 @@ test('footer guide link opens the site usage page', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: '当サイト利用について' })
   ).toBeVisible();
 });
+
+test('opening an unknown URL shows the 404 page', async ({ page }) => {
+  // Cloudflare Pages は 404.html がないと、存在しない URL にもトップページを 200 で返す
+  const response = await page.goto('/post/this-post-does-not-exist/');
+
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole('heading', { level: 1, name: '404' })
+  ).toBeVisible();
+});
