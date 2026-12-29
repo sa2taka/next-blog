@@ -7,7 +7,7 @@ import type { MarkdownIt } from 'markdown-it';
  * h2にレベルを変更する。同様にすべてのレベルを1つずつ下げる。
  */
 export const headerPlugin = (md: MarkdownIt) => {
-  md.renderer.rules.heading_open = (...[tokens, idx, options, _, self]) => {
+  md.renderer.rules.heading_open = (...[tokens, idx, options, , self]) => {
     const tag = tokens[idx].tag;
     const content = tokens[idx + 1].content;
     const m = tag.match(/^h([123456])$/);
@@ -20,7 +20,7 @@ export const headerPlugin = (md: MarkdownIt) => {
     }
   };
 
-  md.renderer.rules.heading_close = (...[tokens, idx, options, _, self]) => {
+  md.renderer.rules.heading_close = (...[tokens, idx, options, , self]) => {
     const tag = tokens[idx].tag;
     const m = tag.match(/^h([123456])$/);
     if (m) {

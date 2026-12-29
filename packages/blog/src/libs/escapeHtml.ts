@@ -5,7 +5,6 @@ export const escapeHtml = (str: string) => {
   return str.replace(
     /[&'`"<>]/g,
     (match) =>
-      // @ts-ignore
       ({
         '&': '&amp;',
         "'": '&#x27;',

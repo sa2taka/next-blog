@@ -10,7 +10,6 @@ const isProduction = process.env.NODE_ENV === 'production';
 const extractHeaderRegexp = /-{3,}\r?\n([\s\S]*?)\r?\n-{3,}/;
 
 const categoryMemorized: Record<string, Category | undefined> = {};
-const postMemorized: Record<string, Post | undefined> = {};
 
 class ParseError extends Error {
   static {
@@ -117,7 +116,7 @@ const parseTil = async (slug: string, data: string): Promise<Til> => {
  */
 const listMarkdownFiles = async (directory: string): Promise<string[]> => {
   const fileNames = await glob('*.md', { cwd: path.join(DATA_ROOT, directory) });
-  return fileNames.sort().reverse();
+  return fileNames.toSorted().toReversed();
 };
 
 export async function fetchCategory(slug: string): Promise<Category> {
@@ -131,7 +130,9 @@ export async function fetchCategory(slug: string): Promise<Category> {
 
   return parseCategory(slug, file?.toString())
     .then((c) => {
-      isProduction && (categoryMemorized[slug] = c);
+      if (isProduction) {
+        categoryMemorized[slug] = c;
+      }
       return c;
     })
     .catch((e) => {
@@ -147,7 +148,7 @@ export async function fetchCategories(): Promise<Category[]> {
 
   return (
     await Promise.all(categoryFilePaths.map(getSlug).map(fetchCategory))
-  ).sort((a, b) => a.sort - b.sort);
+  ).toSorted((a, b) => a.sort - b.sort);
 }
 
 export async function fetchPost(slug: string): Promise<Post> {
@@ -172,7 +173,7 @@ export async function fetchAllPost(): Promise<Post[]> {
 
   return (await Promise.all(postFilePaths.map(getSlug).map(fetchPost)))
     .filter((p) => !isProduction || p.public)
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       return b.createdAt - a.createdAt;
     });
 }
@@ -181,7 +182,7 @@ export async function fetchAllPost(): Promise<Post[]> {
 export async function fetchPosts(page: number, limit: number): Promise<Post[]> {
   const posts = await fetchAllPost();
   return posts
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       return b.createdAt - a.createdAt;
     })
     .slice(page * limit, (page + 1) * limit);
@@ -201,7 +202,7 @@ export async function fetchPostInCategory(
   const categoryPosts = posts.filter((p) => p.category.slug === categorySlug);
 
   return categoryPosts
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       return b.createdAt - a.createdAt;
     })
     .slice(page * limit, (page + 1) * limit);
@@ -236,7 +237,7 @@ export async function fetchAllTil(): Promise<Til[]> {
   const tilFilePaths = await listMarkdownFiles('_til');
 
   return (await Promise.all(tilFilePaths.map(getSlug).map(fetchTil)))
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       return b.createdAt - a.createdAt;
     });
 }
@@ -244,7 +245,7 @@ export async function fetchAllTil(): Promise<Til[]> {
 export async function fetchTils(page: number, limit: number): Promise<Til[]> {
   const posts = await fetchAllTil();
   return posts
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       return b.createdAt - a.createdAt;
     })
     .slice(page * limit, (page + 1) * limit);

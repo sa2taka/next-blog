@@ -6,7 +6,6 @@ import prism from '@blog/libs/prism';
 
 export const codePlugin = (md: MarkdownIt) => {
   // code_blockではなくfence ruleにてcodeは拾われるらしい
-  // @ts-ignore
   md.renderer.rules.fence = (...[tokens, idx]) => {
     const info = tokens[idx].info;
     const code = tokens[idx].content;

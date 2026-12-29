@@ -1,11 +1,11 @@
 import MarkdownIt from 'markdown-it';
-// @ts-ignore
+// @ts-expect-error
 import footnote from 'markdown-it-footnote';
-// @ts-ignore
+// @ts-expect-error
 import imsize from 'markdown-it-imsize';
-// @ts-ignore
+// @ts-expect-error
 import katex from '@iktakahiro/markdown-it-katex';
-// @ts-ignore
+// @ts-expect-error
 import markdownItContainer from 'markdown-it-container';
 import { codePlugin, inlineCodePlugin } from './plugins/code';
 import { headerPlugin } from './plugins/haeder';
