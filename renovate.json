@@ -63,6 +63,13 @@
         "/^@typescript-eslint/",
         "/prettier/"
       ]
+    },
+    {
+      "groupName": "node.js",
+      "matchPackageNames": [
+        "node",
+        "@types/node"
+      ]
     }
   ]
 }
