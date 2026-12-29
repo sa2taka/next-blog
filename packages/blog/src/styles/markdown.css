@@ -137,6 +137,14 @@
   margin-bottom: 16px;
 }
 
+/* 指でも押せる大きさを確保する */
+.post-body .footnote-backref {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  text-align: center;
+}
+
 .post-body code {
   margin: auto auto 1.5em;
   word-wrap: normal;

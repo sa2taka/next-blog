@@ -29,3 +29,12 @@ test('til detail page presents the note as an article', async ({ page }) => {
       .getByRole('heading', { name: 'GitHubのmarkdownでdiffを表示する' })
   ).toBeVisible();
 });
+
+test('footnote back link is at least 24px square', async ({ page }) => {
+  await page.goto('/til/2024-10-31-epistemic-curiosity/');
+
+  const box = await page.locator('.footnote-backref').first().boundingBox();
+
+  expect(box?.width).toBeGreaterThanOrEqual(24);
+  expect(box?.height).toBeGreaterThanOrEqual(24);
+});
