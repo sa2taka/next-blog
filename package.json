@@ -21,7 +21,7 @@
   "devDependencies": {
     "@babel/core": "8.1.9",
     "@babel/eslint-parser": "8.1.8",
-    "@playwright/test": "1.62.1",
+    "@playwright/test": "1.66.1",
     "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.3",
     "@typescript-eslint/eslint-plugin": "8.77.0",
     "@typescript-eslint/parser": "8.77.0",
