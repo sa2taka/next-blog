@@ -1,5 +1,3 @@
-import code from 'markdown-it/lib/rules_block/code.mjs';
-
 const loadCjsCompatibleModule = async <T>(path: string) => {
   const mod = (await import(path)) as T & { default?: T };
   return mod.default ?? mod;

@@ -30,3 +30,6 @@ export const markdown = new MarkdownIt({
   .use(imageSizeRenderPlugin)
   .use(markdownItContainer, '', containerRenderer)
   .use(githubPermaLinkEmbedPlugin);
+
+// スキームのないドメイン名(example.com など)もリンクにする
+markdown.linkify.set({ fuzzyLink: true });

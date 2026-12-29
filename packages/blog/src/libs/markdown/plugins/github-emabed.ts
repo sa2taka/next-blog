@@ -1,5 +1,5 @@
 import fetchSync from 'sync-fetch';
-import MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 import { escapeHtml } from '@blog/libs/escapeHtml';
 import { DATA_ROOT } from '@blog/libs/projectRoot';
 import prism from '@blog/libs/prism';

@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import sizeOf from 'image-size';
 import { DATA_ROOT } from '@blog/libs/projectRoot';
-import MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 import { join } from 'path';
 import fetchSync from 'sync-fetch';
 
@@ -19,7 +19,7 @@ export const webpConvertPlugin = (md: MarkdownIt) => {
     const originSrc = tokens[idx].attrs?.filter(
       (elm) => elm[0] === 'src'
     )[0]?.[1];
-    if (!originSrc) {
+    if (typeof originSrc !== 'string') {
       return imgRender(tokens, idx, options, env, self);
     }
 
