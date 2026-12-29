@@ -1,9 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:best-practices"
+    "config:best-practices",
+    ":automergeAll"
   ],
   "timezone": "Asia/Tokyo",
+  "platformAutomerge": false,
   "labels": [
     "renovate"
   ],
@@ -42,19 +44,6 @@
     },
     {
       "matchDepTypes": [
-        "devDependencies"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true,
-      "matchPackageNames": [
-        "!typescript"
-      ]
-    },
-    {
-      "matchDepTypes": [
         "dependencies"
       ],
       "addLabels": [
@@ -62,27 +51,13 @@
       ]
     },
     {
-      "matchDepTypes": [
-        "dependencies"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
       "groupName": "type dependencies",
-      "automerge": true,
       "matchPackageNames": [
         "/^@types//"
       ]
     },
     {
       "groupName": "linters",
-      "automerge": true,
       "matchPackageNames": [
         "/^eslint/",
         "/^@typescript-eslint/",
