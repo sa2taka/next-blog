@@ -30,7 +30,7 @@
     "markdown-it-sanitizer": "^0.4.3",
     "prismjs": "^1.28.0",
     "rss": "1.2.2",
-    "sync-fetch": "^0.6.0",
+    "sync-fetch": "^0.7.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
