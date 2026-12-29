@@ -47,7 +47,7 @@
     "@types/prismjs": "1.26.6",
     "@types/rss": "0.0.32",
     "@types/sync-fetch": "0.4.4",
-    "gifsicle": "5.3.0",
+    "gifsicle": "7.0.1",
     "html-to-text": "10.0.1",
     "nodemon": "3.1.14",
     "npm-watch": "0.13.0",
