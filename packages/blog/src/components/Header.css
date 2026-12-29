@@ -43,8 +43,6 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
   margin-left: 8px;
-  display: relative;
-  bottom: 3px;
 }
 
 @media screen and (max-width: 640px) {
