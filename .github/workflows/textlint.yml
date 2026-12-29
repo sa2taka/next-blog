@@ -1,21 +1,26 @@
 name: textlint
+
 on:
-  pull_request_target:
-    types: [opened, synchronize]
+  pull_request:
     paths:
       - '_data/_posts/**'
+      - '_data/_til/**'
+
+permissions:
+  contents: read
+
 jobs:
   textlint:
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # マージコミットとその 1 つ目の親（取り込み先）を比べて、PR で変わった記事を調べる
+          fetch-depth: 2
       - uses: ./.github/actions/yarn-prepare
-      - run: yarn lint:post >> ./.textlint.log
-      - name: put textlint result
-        if: failure()
-        run: gh pr comment --body-file ./.textlint.log "${URL}"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          URL: ${{ github.event.pull_request.html_url }}
+      - name: Lint changed articles
+        shell: bash
+        run: |
+          git diff --name-only --diff-filter=d -z HEAD^1 -- '_data/_posts/*.md' '_data/_til/*.md' |
+            xargs -0 -r yarn textlint --format github
