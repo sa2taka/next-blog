@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
 
+test('a bare URL is linked without showing its scheme', async ({ page }) => {
+  await page.goto('/post/nuxt-js-json-ld/');
+
+  await expect(
+    page.getByRole('link', { name: 'schema.org/Recipe', exact: true })
+  ).toHaveAttribute('href', 'https://schema.org/Recipe');
+});
+
 test('a code block in a language without highlighting shows HTML tags as text', async ({
   page,
 }) => {
