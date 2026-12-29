@@ -6,12 +6,12 @@
   padding: 0;
 }
 
-.tils > * {
+.tils__item {
+  list-style: none;
   margin-top: 64px;
 }
 
 .til-item {
-  list-style: none;
   display: flex;
   flex-flow: column;
 }

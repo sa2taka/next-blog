@@ -19,3 +19,13 @@ test('post list pagination names the arrow link to the previous page', async ({
 
   await expect(page).toHaveURL(/\/page\/1\/?$/);
 });
+
+test('til detail page presents the note as an article', async ({ page }) => {
+  await page.goto('/til/2025-05-06-diff-on-github/');
+
+  await expect(
+    page
+      .getByRole('article')
+      .getByRole('heading', { name: 'GitHubのmarkdownでdiffを表示する' })
+  ).toBeVisible();
+});
