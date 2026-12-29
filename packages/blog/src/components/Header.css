@@ -36,11 +36,13 @@
 }
 
 .site-header__title-text {
-  font-size: 19px;
-  width: 230px;
+  /* Webフォントを配信せず、各OSに入っている明朝体で描画する */
+  font-family:
+    'BIZ UDPMincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   margin-left: 8px;
-  display: relative;
-  bottom: 3px;
 }
 
 @media screen and (max-width: 640px) {
