@@ -13,7 +13,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "build-image": "node ./scripts/build-public-image.mjs",
-    "create-rss-feed": "yarn tsx ./scripts/create-rss-feed.mts"
+    "create-rss-feed": "yarn tsx ./scripts/create-rss-feed.mts",
+    "optimize-images": "node ./scripts/optimize-article-images.mjs",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
@@ -46,9 +48,11 @@
     "@types/prismjs": "1.26.6",
     "@types/rss": "0.0.32",
     "@types/sync-fetch": "0.4.4",
+    "gifsicle": "5.3.0",
     "html-to-text": "10.0.1",
     "nodemon": "3.1.14",
     "npm-watch": "0.13.0",
+    "sharp": "0.35.6",
     "tsx": "4.23.16",
     "typescript": "6.0.3"
   },

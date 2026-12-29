@@ -22,6 +22,7 @@ jobs:
       - uses: ./.github/actions/yarn-prepare
       - run: yarn fmt:check
       - run: yarn lint
+      - run: yarn test:scripts
       # 記事には直していない指摘が残っているので、指摘のない README で textlint の設定とルールを読み込めるかを確かめる
       - run: yarn textlint README.md
   e2e:

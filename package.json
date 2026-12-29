@@ -16,6 +16,8 @@
     "lint:post": "textlint _data/_posts _data/_til",
     "lint:links": "textlint --config .textlintrc.links.json _data/_posts _data/_til",
     "serve:blog-static": "serve packages/blog/out -l 4173",
+    "optimize-images": "yarn workspace blog run optimize-images",
+    "test:scripts": "yarn workspace blog run test:scripts",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
     "build:all": "yarn workspaces run build",
