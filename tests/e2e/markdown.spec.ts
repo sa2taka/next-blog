@@ -41,3 +41,46 @@ test('an image taller than the display limit keeps its aspect ratio', async ({
 
   expect(displayed).toBeCloseTo(natural, 2);
 });
+
+test('a YouTube embed loads the player only after the thumbnail is clicked', async ({
+  page,
+}) => {
+  const playerRequests: string[] = [];
+  await page.route('https://i.ytimg.com/**', (route) => route.abort());
+  await page.route('https://www.youtube**/**', (route) => {
+    playerRequests.push(route.request().url());
+    return route.fulfill({ contentType: 'text/html', body: 'player' });
+  });
+  await page.goto('/post/user-vs-user/');
+  const embed = page.frameLocator('iframe[title="YouTube video player"]');
+  const playLink = embed.getByRole('link', { name: '動画を再生' });
+  await expect(playLink).toBeVisible();
+  expect(playerRequests).toEqual([]);
+
+  await playLink.click();
+
+  await expect(embed.getByText('player')).toBeVisible();
+  expect(playerRequests).toEqual([
+    'https://www.youtube-nocookie.com/embed/hWjcoajXRVg?autoplay=1',
+  ]);
+});
+
+test('a YouTube player opened from the thumbnail is allowed to autoplay', async ({
+  page,
+}) => {
+  await page.route('https://i.ytimg.com/**', (route) => route.abort());
+  await page.route('https://www.youtube**/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<script>
+        document.write('autoplay: ' + document.featurePolicy.allowsFeature('autoplay'));
+      </script>`,
+    })
+  );
+  await page.goto('/post/user-vs-user/');
+  const embed = page.frameLocator('iframe[title="YouTube video player"]');
+
+  await embed.getByRole('link', { name: '動画を再生' }).click();
+
+  await expect(embed.getByText('autoplay: true')).toBeVisible();
+});

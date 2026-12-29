@@ -12,6 +12,7 @@ import { headerPlugin } from './plugins/haeder';
 import { imageSizeRenderPlugin, webpConvertPlugin } from './plugins/image';
 import { containerRenderer } from './plugins/container';
 import { githubPermaLinkEmbedPlugin } from './plugins/github-emabed';
+import { youtubePreviewPlugin } from './plugins/youtube';
 
 export const markdown = new MarkdownIt({
   html: true,
@@ -29,4 +30,5 @@ export const markdown = new MarkdownIt({
   .use(webpConvertPlugin)
   .use(imageSizeRenderPlugin)
   .use(markdownItContainer, '', containerRenderer)
+  .use(youtubePreviewPlugin)
   .use(githubPermaLinkEmbedPlugin);
