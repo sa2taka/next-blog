@@ -33,3 +33,16 @@ test('sitemap lists a published post', async ({ request }) => {
     sitemapBodies.some((body) => body.includes(representativePostPath))
   ).toBe(true);
 });
+
+test('when TILs share a date, rss feed should list them by descending file name', async ({
+  request,
+}) => {
+  const body = await readOkBody(request, '/rss.xml');
+
+  const listed = [...body.matchAll(/<link>[^<]+\/til\/(2024-09-06-[^<]+)<\/link>/g)];
+  expect(listed.map((match) => match[1])).toEqual([
+    '2024-09-06-docker-run-mount',
+    '2024-09-06-docker-multi-stage-build',
+    '2024-09-06-docker-copy-parents',
+  ]);
+});

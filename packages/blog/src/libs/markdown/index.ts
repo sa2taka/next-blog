@@ -34,3 +34,6 @@ export const markdown = new MarkdownIt({
   .use(youtubePreviewPlugin)
   .use(urlLinkTextPlugin)
   .use(githubPermaLinkEmbedPlugin);
+
+// スキームのないドメイン名(example.com など)もリンクにする
+markdown.linkify.set({ fuzzyLink: true });

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "yarn workspace blog run dev",
@@ -19,27 +19,27 @@
     "image-manager": "yarn workspace image-manager-server dev & yarn workspace image-manager-client dev"
   },
   "devDependencies": {
-    "@babel/core": "7.29.21",
-    "@babel/eslint-parser": "7.29.20",
-    "@playwright/test": "1.62.1",
-    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.2",
-    "@typescript-eslint/eslint-plugin": "8.66.0",
-    "@typescript-eslint/parser": "8.66.0",
-    "eslint": "10.8.0",
-    "eslint-config-prettier": "10.1.8",
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
+    "@playwright/test": "1.66.1",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.3",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
-    "prettier": "3.9.6",
+    "prettier": "3.10.3",
     "serve": "14.2.8",
-    "textlint": "15.8.0",
+    "textlint": "16.2.3",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-rule-no-dead-link": "6.2.3",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
-    "textlint-rule-preset-jtf-style": "3.0.3",
+    "textlint-rule-preset-jtf-style": "3.1.1",
     "textlint-rule-prh": "6.1.1",
     "typescript": "6.0.3"
   },
   "workspaces": [
     "packages/*"
   ],
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.19.0"
 }

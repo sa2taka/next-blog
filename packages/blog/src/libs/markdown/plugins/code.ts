@@ -1,4 +1,4 @@
-import MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 import { GrammarValue } from 'prismjs';
 
 import { escapeHtml } from '@blog/libs/escapeHtml';
