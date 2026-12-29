@@ -81,14 +81,6 @@
       ]
     },
     {
-      "groupName": "storybook",
-      "matchPackageNames": [
-        "storybook",
-        "/^@storybook//"
-      ],
-      "automerge": true
-    },
-    {
       "groupName": "linters",
       "automerge": true,
       "matchPackageNames": [
