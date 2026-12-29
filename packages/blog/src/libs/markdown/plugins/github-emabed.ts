@@ -256,7 +256,7 @@ const generateGitHubCodeBlock = ({
   if (prism.languages[lang]) {
     value = prism.highlight(code, prism.languages[lang], lang);
   } else {
-    value = code;
+    value = escapeHtml(code);
     lang = '';
   }
 

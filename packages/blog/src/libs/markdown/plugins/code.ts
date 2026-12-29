@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import { GrammarValue } from 'prismjs';
 
+import { escapeHtml } from '@blog/libs/escapeHtml';
 import prism from '@blog/libs/prism';
 
 export const codePlugin = (md: MarkdownIt) => {
@@ -25,14 +26,14 @@ export const codePlugin = (md: MarkdownIt) => {
     if (prism.languages[lang]) {
       value = prism.highlight(code, prism.languages[lang], lang);
     } else {
-      value = code;
+      value = escapeHtml(code);
       lang = '';
     }
 
     // shellで使われるtoken($, #, (%))を選択させないように変更
     if (lang === 'plaintext' || lang === '' || lang.includes('sh')) {
       value = value.replace(
-        /^([$#&]\s*)/gm,
+        /^([$#]\s*)/gm,
         '<span class="token prompt">$1</span>'
       );
     }
