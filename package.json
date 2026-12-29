@@ -19,8 +19,8 @@
     "image-manager": "yarn workspace image-manager-server dev & yarn workspace image-manager-client dev"
   },
   "devDependencies": {
-    "@babel/core": "7.29.21",
-    "@babel/eslint-parser": "7.29.20",
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
     "@playwright/test": "1.62.1",
     "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.3",
     "@typescript-eslint/eslint-plugin": "8.77.0",
