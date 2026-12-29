@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import sizeOf from 'image-size';
 import { DATA_ROOT } from '@blog/libs/projectRoot';
-import type { MarkdownIt } from 'markdown-it';
+import type { MarkdownIt, Token } from 'markdown-it';
 import { join } from 'path';
 import fetchSync from 'sync-fetch';
 
@@ -75,6 +75,46 @@ const measureImage = (src: string) => {
   }
 };
 
+// markdown.css の .post-body img の max-width / max-height と揃える
+const MAX_DISPLAY_WIDTH = 800;
+const MAX_DISPLAY_HEIGHT = 640;
+
+/**
+ * 縦横比を保ったまま表示上限に収めたサイズを返す。
+ * 読み込み前からブラウザが正しい高さを確保できるよう、属性には実際の表示サイズを書く。
+ */
+const toDisplaySize = ({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}) => {
+  const scale = Math.min(
+    1,
+    MAX_DISPLAY_WIDTH / width,
+    MAX_DISPLAY_HEIGHT / height
+  );
+  return {
+    width: Math.round(width * scale),
+    height: Math.round(height * scale),
+  };
+};
+
+/**
+ * 記事で指定されたサイズ、なければ画像を実測したサイズから、表示サイズを決める。
+ */
+const resolveDisplaySize = (image: Token) => {
+  const width = Number(image.attrGet('width'));
+  const height = Number(image.attrGet('height'));
+  const size =
+    width && height
+      ? { width, height }
+      : measureImage(image.attrGet('src') as string);
+
+  return size && toDisplaySize(size);
+};
+
 /**
  * 画像系のタグにwidthとheightを追加するプラグイン。
  */
@@ -86,12 +126,12 @@ export const imageSizeRenderPlugin = (md: MarkdownIt) => {
     };
 
   md.renderer.rules.image = (...[tokens, idx, options, env, self]) => {
-    const imgSrc = tokens[idx].attrGet('src') as string;
-    const size = measureImage(imgSrc);
-
-    size?.width && tokens[idx].attrPush(['width', size.width.toString()]);
-    size?.height && tokens[idx].attrPush(['height', size.height.toString()]);
-    size?.width && size.height && tokens[idx].attrPush(['loading', 'lazy']);
+    const size = resolveDisplaySize(tokens[idx]);
+    if (size) {
+      tokens[idx].attrSet('width', size.width.toString());
+      tokens[idx].attrSet('height', size.height.toString());
+      tokens[idx].attrSet('loading', 'lazy');
+    }
     return defaultRender(tokens, idx, options, env, self);
   };
 };

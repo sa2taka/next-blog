@@ -19,6 +19,7 @@ import {
   DEFAULT_TWITTER_IMAGE,
 } from '@blog/libs/ogImage';
 import type { PageMeta } from '@blog/libs/pageMeta';
+import katexCss from 'katex/dist/katex.min.css?inline';
 
 type Props = PageMeta;
 
@@ -90,8 +91,6 @@ const isDefaultOgImage = ogImageUrl === DEFAULT_OG_IMAGE;
       )
     }
 
-    <link rel="preload" as="image" href="/icon.webp" />
-    <link rel="preload" as="image" href="/icon.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/icon-72x72.png" />
@@ -100,12 +99,7 @@ const isDefaultOgImage = ogImageUrl === DEFAULT_OG_IMAGE;
     <meta name="theme-color" content="#009688" />
     {
       katex && (
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css"
-          integrity="sha384-Xi8rHCmBmhbuyyhbI88391ZKP2dmfnOl4rT9ZfRI7mLTdk1wblIUnrIq35nqwEvC"
-          crossorigin="anonymous"
-        />
+        <style is:inline set:html={katexCss} />
       )
     }
 

@@ -9,8 +9,8 @@
   margin-bottom: 24px;
 }
 
-.guide h3,
-.guide h4 {
+.guide h3 {
+  font-size: 1em;
   margin-top: 24px;
   margin-bottom: 18px;
 }

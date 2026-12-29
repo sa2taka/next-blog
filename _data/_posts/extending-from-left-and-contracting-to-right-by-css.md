@@ -30,7 +30,7 @@ https://sa2taka.github.io/monster-hunter-rise-quest-select/?animation
 
 # 結論
 
-<iframe height="401" style="width: 100%;" scrolling="no" title="animation-line" src="https://codepen.io/sa2taka/embed/MWpdOLr?height=401&theme-id=dark&default-tab=css,result" frameborder="no" loading="lazy" allowtransparency="true" allowfullscreen="true">
+<iframe height="401" style="width: 100%;" scrolling="no" title="animation-line" src="https://codepen.io/sa2taka/embed/MWpdOLr?height=401&theme-id=dark&default-tab=css,result" frameborder="no" loading="lazy" credentialless allowtransparency="true" allowfullscreen="true">
   See the Pen <a href='https://codepen.io/sa2taka/pen/MWpdOLr'>animation-line</a> by sa2taka
   (<a href='https://codepen.io/sa2taka'>@sa2taka</a>) on <a href='https://codepen.io'>CodePen</a>.
 </iframe>
