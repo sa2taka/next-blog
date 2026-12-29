@@ -39,6 +39,17 @@ test('footnote back link is at least 24px square', async ({ page }) => {
   expect(box?.height).toBeGreaterThanOrEqual(24);
 });
 
+test('breadcrumb link is at least 24px tall', async ({ page }) => {
+  await page.goto('/post/auto-ready-to-review-on-actions/');
+
+  const box = await page
+    .locator('.breadcrumbs')
+    .getByRole('link', { name: 'カテゴリ一覧' })
+    .boundingBox();
+
+  expect(box?.height).toBeGreaterThanOrEqual(24);
+});
+
 test('til description is plain text without markup from the note', async ({
   page,
 }) => {
