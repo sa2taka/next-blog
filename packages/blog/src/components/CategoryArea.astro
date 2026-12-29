@@ -12,18 +12,16 @@ const { categories } = Astro.props;
 
 <nav>
   <ul class="categories">
-    {
-      categories.map((category) => (
-        <li>
-          <Button
-            href={`/category/${category.element.slug}/1/`}
-            outlined
-            class="category-button"
-          >
-            {category.element.name} ({category.count})
-          </Button>
-        </li>
-      ))
-    }
+    {categories.map((category) => (
+      <li>
+        <Button
+          href={`/category/${category.element.slug}/1/`}
+          outlined
+          class="category-button"
+        >
+          {category.element.name} ({category.count})
+        </Button>
+      </li>
+    ))}
   </ul>
 </nav>

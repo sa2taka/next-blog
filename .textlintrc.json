@@ -5,18 +5,7 @@
       "ja-no-weak-phrase": false,
       "no-exclamation-question-mark": false,
       "ja-no-successive-word": {
-        "allow": [
-          "!",
-          "！",
-          "?",
-          "？",
-          "毎日",
-          "など",
-          "…",
-          "て",
-          "そう",
-          "・"
-        ]
+        "allow": ["!", "！", "?", "？", "毎日", "など", "…", "て", "そう", "・"]
       },
       "sentence-length": {
         "max": 200
@@ -27,7 +16,7 @@
       "no-hankaku-kana": false,
       "ja-unnatural-alphabet": false,
       "max-comma": false,
-      "no-mix-dearu-desumasu": false,
+      "no-mix-dearu-desumasu": false
     },
     "preset-jtf-style": {
       "max": 200,

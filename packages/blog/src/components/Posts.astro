@@ -11,5 +11,7 @@ const { posts } = Astro.props;
 ---
 
 <ul class="posts">
-  {posts.map((post) => <PostItem post={post} />)}
+  {posts.map((post) => (
+    <PostItem post={post} />
+  ))}
 </ul>

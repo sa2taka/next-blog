@@ -7,7 +7,7 @@ import './Header.css';
 <header class="site-header sheet">
   <div class="site-header__box">
     <a class="site-header__title" href="/">
-      <picture style="width:20.88px;height:36px">
+      <picture style="width: 20.88px; height: 36px">
         <source
           srcset="/icon.webp"
           type="image/webp"
@@ -21,9 +21,18 @@ import './Header.css';
     <div class="site-header__spacer"></div>
     <div class="site-header__right">
       <nav class="site-header__nav">
-        <AnimationLink href="/" class="site-header__nav-link">Home</AnimationLink>
-        <AnimationLink href="/category/" class="site-header__nav-link">Category</AnimationLink>
-        <AnimationLink href="/til/" class="site-header__nav-link">TIL</AnimationLink>
+        <AnimationLink
+          href="/"
+          class="site-header__nav-link"
+        >Home</AnimationLink>
+        <AnimationLink
+          href="/category/"
+          class="site-header__nav-link"
+        >Category</AnimationLink>
+        <AnimationLink
+          href="/til/"
+          class="site-header__nav-link"
+        >TIL</AnimationLink>
       </nav>
       <ThemeSwitch />
     </div>

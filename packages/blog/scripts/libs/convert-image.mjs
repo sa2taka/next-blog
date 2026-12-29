@@ -26,9 +26,7 @@ export const convertImage = async (image) => {
     );
     const webpImage = Buffer.from(
       await imagemin.buffer(minifyImage, {
-        plugins: [
-          imageminWebp({ quality: 70 }),
-        ],
+        plugins: [imageminWebp({ quality: 70 })],
       })
     );
     return { minifyImage, webpImage };

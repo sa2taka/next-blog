@@ -1,6 +1,12 @@
 {
   "name": "blog",
   "version": "1.0.0",
+  "license": "MIT",
+  "author": "sa2taka",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sa2taka/next-blog.git"
+  },
   "scripts": {
     "dev": "npm-watch build-image & astro dev",
     "build": "yarn create-rss-feed && yarn build-image && astro build",
@@ -8,9 +14,6 @@
     "check": "astro check",
     "build-image": "node ./scripts/build-public-image.mjs",
     "create-rss-feed": "yarn tsx ./scripts/create-rss-feed.mts"
-  },
-  "watch": {
-    "build-image": "../../_data/_images/**/*"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
@@ -49,10 +52,7 @@
     "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/sa2taka/next-blog.git"
-  },
-  "author": "sa2taka",
-  "license": "MIT"
+  "watch": {
+    "build-image": "../../_data/_images/**/*"
+  }
 }

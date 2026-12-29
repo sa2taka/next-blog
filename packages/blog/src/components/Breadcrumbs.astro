@@ -19,24 +19,22 @@ const { list } = Astro.props;
 />
 <nav class="breadcrumbs">
   <ul class="breadcrumbs__list">
-    {
-      list.map((item, index) => (
-        <li class="breadcrumbs__item">
-          <span class="breadcrumbs__separator">
-            {index !== 0 && (
-              <Icon
-                name="circleChevronRight"
-                class="breadcrumbs__arrow"
-                style="margin-top:1px"
-                height={16}
-              />
-            )}
-          </span>
-          <a href={withTrailingSlash(item.href)} class="breadcrumbs__link">
-            {item.text}
-          </a>
-        </li>
-      ))
-    }
+    {list.map((item, index) => (
+      <li class="breadcrumbs__item">
+        <span class="breadcrumbs__separator">
+          {index !== 0 && (
+            <Icon
+              name="circleChevronRight"
+              class="breadcrumbs__arrow"
+              style="margin-top:1px"
+              height={16}
+            />
+          )}
+        </span>
+        <a href={withTrailingSlash(item.href)} class="breadcrumbs__link">
+          {item.text}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>

@@ -24,52 +24,46 @@ const pageLink = (page: number) =>
 
 <nav aria-label="ページネーションナビゲーション">
   <ul class="pagination">
-    {
-      !isFirstPage ? (
-        <li class="pagination__item">
-          <Button
-            icon
-            xSmall
-            href={pageLink(currentPage - 1)}
-            aria-label="前のページ"
-          >
-            <Icon name="chevronLeft" />
-          </Button>
-        </li>
-      ) : (
-        <li class="pagination__item" aria-label="empty area" />
-      )
-    }
-    {
-      pages.map((page) => (
-        <li class="pagination__item">
-          <Button
-            icon
-            outlined
-            small
-            disabled={page === currentPage}
-            href={pageLink(page)}
-          >
-            {page}
-          </Button>
-        </li>
-      ))
-    }
-    {
-      !isLastPage ? (
-        <li class="pagination__item">
-          <Button
-            icon
-            xSmall
-            href={pageLink(currentPage + 1)}
-            aria-label="次のページ"
-          >
-            <Icon name="chevronRight" />
-          </Button>
-        </li>
-      ) : (
-        <li class="pagination__item" aria-label="empty area" />
-      )
-    }
+    {!isFirstPage ? (
+      <li class="pagination__item">
+        <Button
+          icon
+          xSmall
+          href={pageLink(currentPage - 1)}
+          aria-label="前のページ"
+        >
+          <Icon name="chevronLeft" />
+        </Button>
+      </li>
+    ) : (
+      <li class="pagination__item" aria-label="empty area" />
+    )}
+    {pages.map((page) => (
+      <li class="pagination__item">
+        <Button
+          icon
+          outlined
+          small
+          disabled={page === currentPage}
+          href={pageLink(page)}
+        >
+          {page}
+        </Button>
+      </li>
+    ))}
+    {!isLastPage ? (
+      <li class="pagination__item">
+        <Button
+          icon
+          xSmall
+          href={pageLink(currentPage + 1)}
+          aria-label="次のページ"
+        >
+          <Icon name="chevronRight" />
+        </Button>
+      </li>
+    ) : (
+      <li class="pagination__item" aria-label="empty area" />
+    )}
   </ul>
 </nav>

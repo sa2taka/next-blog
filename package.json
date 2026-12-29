@@ -2,9 +2,9 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": "26.x"
-  },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "yarn workspace blog run dev",
     "build": "yarn workspace blog run build",
@@ -36,8 +36,8 @@
     "textlint-rule-prh": "6.1.1",
     "typescript": "6.0.3"
   },
-  "workspaces": [
-    "packages/*"
-  ],
+  "engines": {
+    "node": "26.x"
+  },
   "packageManager": "yarn@4.19.0"
 }

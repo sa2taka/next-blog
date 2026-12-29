@@ -115,7 +115,9 @@ const parseGitHubBlobUrl = (permalink: string): ParsedGitHubBlobUrl => {
   const [owner, repo, , ref, ...filePathSegments] = segments;
 
   if (filePathSegments.length === 0) {
-    throw new Error(`GitHub blob URL does not contain a file path: ${permalink}`);
+    throw new Error(
+      `GitHub blob URL does not contain a file path: ${permalink}`
+    );
   }
 
   return {

@@ -1,4 +1,11 @@
-import { Category, categorySchema, Post, postSchema, Til, tilSchema } from '@blog/types/entry';
+import {
+  Category,
+  categorySchema,
+  Post,
+  postSchema,
+  Til,
+  tilSchema,
+} from '@blog/types/entry';
 
 import * as path from 'path';
 import { readFile } from 'fs/promises';
@@ -115,7 +122,9 @@ const parseTil = async (slug: string, data: string): Promise<Til> => {
  * 公開日や sort が同じもの同士は、この順で一覧に並ぶ。
  */
 const listMarkdownFiles = async (directory: string): Promise<string[]> => {
-  const fileNames = await glob('*.md', { cwd: path.join(DATA_ROOT, directory) });
+  const fileNames = await glob('*.md', {
+    cwd: path.join(DATA_ROOT, directory),
+  });
   return fileNames.toSorted().toReversed();
 };
 
@@ -178,7 +187,6 @@ export async function fetchAllPost(): Promise<Post[]> {
     });
 }
 
-
 export async function fetchPosts(page: number, limit: number): Promise<Post[]> {
   const posts = await fetchAllPost();
   return posts
@@ -226,20 +234,20 @@ export async function fetchTil(slug: string): Promise<Til> {
   }
 
   return parseTil(getSlug(tilFilePath), file?.toString()).catch((e) => {
-    throw new ParseError(
-      `[Parse Error]: til "${tilFilePath}" cannot parse.`,
-      { cause: e }
-    );
+    throw new ParseError(`[Parse Error]: til "${tilFilePath}" cannot parse.`, {
+      cause: e,
+    });
   });
 }
 
 export async function fetchAllTil(): Promise<Til[]> {
   const tilFilePaths = await listMarkdownFiles('_til');
 
-  return (await Promise.all(tilFilePaths.map(getSlug).map(fetchTil)))
-    .toSorted((a, b) => {
+  return (await Promise.all(tilFilePaths.map(getSlug).map(fetchTil))).toSorted(
+    (a, b) => {
       return b.createdAt - a.createdAt;
-    });
+    }
+  );
 }
 
 export async function fetchTils(page: number, limit: number): Promise<Til[]> {
@@ -250,8 +258,6 @@ export async function fetchTils(page: number, limit: number): Promise<Til[]> {
     })
     .slice(page * limit, (page + 1) * limit);
 }
-
-
 
 export async function fetchTilsCount(): Promise<number> {
   return (await fetchAllTil()).length;

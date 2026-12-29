@@ -30,9 +30,10 @@ export const webpConvertPlugin = (md: MarkdownIt) => {
 
     const imgSrc = originSrc.replace('../_images/', '/images/');
     const webpSrc = imgSrc.replace(/\.[^.]+$/, '.webp');
-    origin.attrs = origin.attrs
-      ?.filter((elm) => elm[0] !== 'src')
-      .concat([['src', imgSrc]]) ?? null;
+    origin.attrs =
+      origin.attrs
+        ?.filter((elm) => elm[0] !== 'src')
+        .concat([['src', imgSrc]]) ?? null;
     const imgTag = imgRender(tokens, idx, options, env, self);
     // NOTE: markdown-it-imsize fills img width and height.
     const width = imgTag.match(/width="(\d+)"/)?.[1];
