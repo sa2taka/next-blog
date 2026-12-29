@@ -17,7 +17,7 @@ none
 ~~~
 
 
-![GitHub上でdiffのコードブロックを表示した時のプレビュー。minus部分が削除を、plus部分が追加を表している](../_images/github-diff.png)
+![GitHub上でdiffのコードブロックを表示した時のプレビュー。minus部分が削除を、plus部分が追加を表している](../_images/github-diff.png =141x91)
 
 GitHubのドキュメントにある[コードブロックの作成と強調表示](https://docs.github.com/ja/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks)では[linguist](https://github.com/github-linguist/linguist)を用いて言語判定しているとのこと。言語一覧にdiffがあるので、diffを指定すると差分表示になる。実際のハイライトはおそらく[Rouge](https://github.com/rouge-ruby/rouge)を利用している？
 

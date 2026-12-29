@@ -82,7 +82,6 @@
 .post-body img,
 .post-body source[type='image/webp'] {
   display: block;
-  width: auto;
   max-width: min(100%, 800px);
   height: auto;
   max-height: 640px;
