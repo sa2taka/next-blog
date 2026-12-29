@@ -40,7 +40,7 @@
     },
     {
       "groupName": "linters",
-      "matchPackageNames": ["/^eslint/", "/^@typescript-eslint/", "/prettier/"]
+      "matchPackageNames": ["/^oxlint/", "/^oxfmt$/"]
     },
     {
       "groupName": "node.js",
