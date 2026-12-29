@@ -20,7 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/yarn-prepare
+      - run: yarn fmt:check
       - run: yarn lint
+      # 記事には直していない指摘が残っているので、指摘のない README で textlint の設定とルールを読み込めるかを確かめる
+      - run: yarn textlint README.md
   e2e:
     runs-on: ubuntu-latest
 
