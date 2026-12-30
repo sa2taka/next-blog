@@ -25,20 +25,27 @@ import Button from './Button.astro';
   </div>
 </div>
 
-<script is:inline>
-  document.querySelectorAll('[data-theme-switch]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var theme = button.getAttribute('data-theme-switch');
-      var classList = document.documentElement.classList;
-      classList.remove('theme--dark', 'theme--light');
-      classList.add('theme--' + theme);
-      try {
-        localStorage.setItem('theme', theme);
-      } catch (e) {
-        // 保存できない環境では表示の切り替えのみ行う
-      }
+<script>
+  const switches = document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-switch]'
+  );
+
+  const switchTheme = (theme: string) => {
+    const { classList } = document.documentElement;
+    classList.remove('theme--dark', 'theme--light');
+    classList.add(`theme--${theme}`);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // 保存できない環境では表示の切り替えのみ行う
+    }
+  };
+
+  for (const button of switches) {
+    button.addEventListener('click', () => {
+      switchTheme(button.dataset.themeSwitch!);
     });
-  });
+  }
 </script>
 
 <style>

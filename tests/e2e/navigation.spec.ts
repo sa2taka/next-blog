@@ -115,3 +115,16 @@ test('opening an unknown URL shows the 404 page', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: '404' })
   ).toBeVisible();
 });
+
+test('when switching to the light theme, should keep it after a reload', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'ライトモードへ' }).click();
+  await page.reload();
+
+  await expect(
+    page.getByRole('button', { name: 'ダークモードへ' })
+  ).toBeVisible();
+});
