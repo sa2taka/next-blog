@@ -1,13 +1,13 @@
 ---
+import Moon from '@blog/assets/icons/moon.svg';
+import Sun from '@blog/assets/icons/sun.svg';
 import Button from './Button.astro';
-import Icon from './Icon.astro';
-import './ThemeSwitch.css';
 ---
 
 <div class="tooltip theme-switch__to-light">
   <div>
     <Button icon small aria-label="ライトモードへ" data-theme-switch="light">
-      <Icon name="moon" />
+      <Moon />
     </Button>
   </div>
   <div class="tooltip__content">
@@ -17,7 +17,7 @@ import './ThemeSwitch.css';
 <div class="tooltip theme-switch__to-dark">
   <div>
     <Button icon small aria-label="ダークモードへ" data-theme-switch="dark">
-      <Icon name="sun" />
+      <Sun />
     </Button>
   </div>
   <div class="tooltip__content">
@@ -25,18 +25,63 @@ import './ThemeSwitch.css';
   </div>
 </div>
 
-<script is:inline>
-  document.querySelectorAll('[data-theme-switch]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var theme = button.getAttribute('data-theme-switch');
-      var classList = document.documentElement.classList;
-      classList.remove('theme--dark', 'theme--light');
-      classList.add('theme--' + theme);
-      try {
-        localStorage.setItem('theme', theme);
-      } catch (e) {
-        // 保存できない環境では表示の切り替えのみ行う
-      }
+<script>
+  const switches = document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-switch]'
+  );
+
+  const switchTheme = (theme: string) => {
+    const { classList } = document.documentElement;
+    classList.remove('theme--dark', 'theme--light');
+    classList.add(`theme--${theme}`);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // 保存できない環境では表示の切り替えのみ行う
+    }
+  };
+
+  for (const button of switches) {
+    button.addEventListener('click', () => {
+      switchTheme(button.dataset.themeSwitch!);
     });
-  });
+  }
 </script>
+
+<style>
+  :global(.theme--light) .theme-switch__to-light {
+    display: none;
+  }
+
+  :global(html:not(.theme--light)) .theme-switch__to-dark {
+    display: none;
+  }
+
+  .theme-switch__label {
+    white-space: nowrap;
+  }
+
+  .tooltip {
+    position: relative;
+  }
+
+  .tooltip__content {
+    position: absolute;
+    right: 0;
+    padding: 0.2em 0.4em;
+    opacity: 0;
+    background: rgba(97, 97, 97, 0.9);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 22px;
+    text-transform: none;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out 0.5s;
+  }
+
+  .tooltip:hover .tooltip__content,
+  .tooltip:focus-within .tooltip__content {
+    opacity: 1;
+  }
+</style>

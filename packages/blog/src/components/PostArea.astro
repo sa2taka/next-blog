@@ -4,7 +4,6 @@ import { render } from 'astro:content';
 import Information from './Information.astro';
 import MarkdownBody from './MarkdownBody.astro';
 import PostIndex from './PostIndex.astro';
-import './PostArea.css';
 
 interface Props {
   post: Post;
@@ -21,3 +20,24 @@ const { Content, headings } = await render(post);
     <Content />
   </MarkdownBody>
 </article>
+
+<style>
+  .article {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 12px;
+    width: 816px;
+  }
+
+  @media (max-width: 1020px) and (min-width: 768px) {
+    .article {
+      width: 80%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .article {
+      width: 99%;
+    }
+  }
+</style>

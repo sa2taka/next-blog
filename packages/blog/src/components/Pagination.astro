@@ -1,9 +1,9 @@
 ---
+import ChevronLeft from '@blog/assets/icons/chevron-left.svg';
+import ChevronRight from '@blog/assets/icons/chevron-right.svg';
 import { listPageUrl } from '@blog/libs/listPages';
 import type { Page } from 'astro';
 import Button from './Button.astro';
-import Icon from './Icon.astro';
-import './Pagination.css';
 
 interface Props {
   listUrl: string;
@@ -28,7 +28,7 @@ const pageNumbers = Array.from({ length: lastPage }, (_, i) => i + 1);
           href={listPageUrl(listUrl, currentPage - 1)}
           aria-label="前のページ"
         >
-          <Icon name="chevronLeft" />
+          <ChevronLeft />
         </Button>
       </li>
     ) : (
@@ -55,7 +55,7 @@ const pageNumbers = Array.from({ length: lastPage }, (_, i) => i + 1);
           href={listPageUrl(listUrl, currentPage + 1)}
           aria-label="次のページ"
         >
-          <Icon name="chevronRight" />
+          <ChevronRight />
         </Button>
       </li>
     ) : (
@@ -63,3 +63,28 @@ const pageNumbers = Array.from({ length: lastPage }, (_, i) => i + 1);
     )}
   </ul>
 </nav>
+
+<style>
+  .pagination__item {
+    width: 32px;
+  }
+
+  .pagination {
+    align-items: center;
+    display: inline-flex;
+    list-style-type: none;
+    justify-content: center;
+    margin: 24px 0;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+  }
+
+  .pagination > li {
+    margin: 0 4px;
+  }
+
+  .pagination > li > :global(a) {
+    font-size: 14px;
+  }
+</style>

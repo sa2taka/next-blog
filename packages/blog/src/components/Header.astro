@@ -3,7 +3,6 @@ import logo from '@blog/assets/logo.png';
 import { Image } from 'astro:assets';
 import AnimationLink from './AnimationLink.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
-import './Header.css';
 ---
 
 <header class="site-header sheet">
@@ -38,3 +37,79 @@ import './Header.css';
     </div>
   </div>
 </header>
+
+<style>
+  .site-header {
+    height: 64px;
+    margin-top: 0px;
+    transform: translateY(0px);
+    left: 0px;
+    right: 0px;
+    position: absolute;
+    align-items: center;
+    display: flex;
+    z-index: 0;
+    padding: 4px 16px;
+  }
+
+  .site-header__box {
+    display: flex;
+    width: 100%;
+    align-items: center;
+  }
+
+  .site-header__spacer {
+    flex-grow: 1;
+  }
+
+  .site-header__title {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  :global(.theme--dark) .site-header__title {
+    color: #ddd;
+  }
+
+  :global(.theme--light) .site-header__title {
+    color: #222;
+  }
+
+  .site-header__logo {
+    width: 20.88px;
+    height: 36px;
+  }
+
+  .site-header__title-text {
+    /* Webフォントを配信せず、各OSに入っている明朝体で描画する */
+    font-family:
+      'BIZ UDPMincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  @media screen and (max-width: 640px) {
+    .site-header__title-text {
+      display: none;
+    }
+  }
+
+  .site-header__right {
+    display: flex;
+    justify-content: center;
+  }
+
+  .site-header__nav {
+    display: flex;
+    margin-right: 12px;
+  }
+
+  .site-header__nav-link {
+    margin: auto 8px;
+    display: flex;
+    align-items: center;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
+import Rss from '@blog/assets/icons/rss.svg';
+import XTwitter from '@blog/assets/icons/x-twitter.svg';
 import AnimationLink from './AnimationLink.astro';
-import Icon from './Icon.astro';
-import './Footer.css';
 ---
 
 <footer class="site-footer sheet">
@@ -10,20 +10,62 @@ import './Footer.css';
       href="https://twitter.com/t0p_l1ght"
       class="site-footer__link"
     >
-      <Icon
-        name="xTwitter"
-        class="site-footer__x-icon"
-        width={18}
-        style="padding-right:3px"
-      />
+      <XTwitter class="site-footer__icon site-footer__icon--x" />
       <span>筆者Xアカウント</span>
     </AnimationLink>
     <AnimationLink href="/guide/" class="site-footer__link">
       <span>当サイト利用について</span>
     </AnimationLink>
     <AnimationLink href="/rss.xml" class="site-footer__link">
-      <Icon name="rss" color="#f26522" width={18} style="padding-right:3px" />
+      <Rss class="site-footer__icon site-footer__icon--rss" />
       <span>RSS</span>
     </AnimationLink>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex: 0 1 auto !important;
+    flex-wrap: wrap;
+    padding: 6px 16px;
+    position: relative;
+    transition-duration: 0.2s;
+    transition-property: background-color, left, right;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 32px;
+    margin-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .site-footer__center {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .site-footer__link {
+    margin: 8px 12px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .site-footer__icon {
+    padding-right: 3px;
+  }
+
+  .site-footer__icon--x {
+    color: #fff;
+  }
+
+  :global(.theme--light) .site-footer__icon--x {
+    color: #000;
+  }
+
+  .site-footer__icon--rss {
+    color: #f26522;
+  }
+</style>

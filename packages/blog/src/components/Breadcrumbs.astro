@@ -1,8 +1,7 @@
 ---
+import CircleChevronRight from '@blog/assets/icons/circle-chevron-right.svg';
 import type { Breadcrumb } from '@blog/libs/breadcrumbs';
 import { breadcrumbListJsonLd } from '@blog/libs/seo';
-import Icon from './Icon.astro';
-import './Breadcrumbs.css';
 
 interface Props {
   list: Breadcrumb[];
@@ -21,14 +20,7 @@ const { list } = Astro.props;
     {list.map((item, index) => (
       <li class="breadcrumbs__item">
         <span class="breadcrumbs__separator">
-          {index !== 0 && (
-            <Icon
-              name="circleChevronRight"
-              class="breadcrumbs__arrow"
-              style="margin-top:1px"
-              height={16}
-            />
-          )}
+          {index !== 0 && <CircleChevronRight class="breadcrumbs__arrow" />}
         </span>
         <a href={item.href} class="breadcrumbs__link">
           {item.text}
@@ -37,3 +29,56 @@ const { list } = Astro.props;
     ))}
   </ul>
 </nav>
+
+<style>
+  .breadcrumbs {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 768px) {
+    .breadcrumbs {
+      display: none;
+    }
+  }
+
+  .breadcrumbs__list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 1 auto;
+    list-style-type: none;
+    margin: 0;
+    padding: 16px 12px;
+    column-gap: 4px;
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    font-size: 14px;
+    min-height: 24px;
+    align-items: center;
+  }
+
+  .breadcrumbs__link {
+    line-height: 24px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .breadcrumbs__separator {
+    height: 20px;
+    margin: 4px auto 0;
+  }
+
+  :global(.theme--dark) .breadcrumbs__link {
+    color: #ccc;
+  }
+
+  :global(.theme--light) .breadcrumbs__link {
+    color: #444;
+  }
+
+  .breadcrumbs__arrow {
+    margin: 1px 12px 4px;
+  }
+</style>

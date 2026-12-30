@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
-import '@blog/styles/guide.css';
 
 const title = 'プライバシーポリシー・利用ガイドライン';
 ---
@@ -97,3 +96,39 @@ const title = 'プライバシーポリシー・利用ガイドライン';
     </p>
   </div>
 </BaseLayout>
+
+<style>
+  .guide p {
+    text-align: left;
+  }
+
+  .guide h1,
+  .guide h2 {
+    text-align: center;
+    margin-top: 48px;
+    margin-bottom: 24px;
+  }
+
+  .guide h3 {
+    font-size: 1em;
+    margin-top: 24px;
+    margin-bottom: 18px;
+  }
+
+  .guide th:nth-of-type(n + 2),
+  .guide td:nth-of-type(n + 2) {
+    padding-left: 8px;
+  }
+
+  .guide table {
+    margin: auto auto;
+  }
+
+  .guide caption {
+    margin: 1em auto;
+  }
+
+  .guide ul {
+    margin: 1em;
+  }
+</style>

@@ -80,36 +80,6 @@ a {
   color: rgba(0, 0, 0, 0.87);
 }
 
-/* ページ全体のレイアウト */
-.app-root {
-  min-height: 100vh;
-  display: flex;
-  flex-flow: column;
-}
-
-.app-main-container {
-  display: flex;
-  flex: 1 0 auto;
-  max-width: 100%;
-  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  justify-content: center;
-  /* for header */
-  padding-top: 72px;
-}
-
-.app-main {
-  width: 100%;
-  margin-right: auto;
-  margin-left: auto;
-  padding: 12px;
-}
-
-@media (min-width: 960px) {
-  .app-main {
-    max-width: 864px;
-  }
-}
-
 /* 共通部品 */
 .sheet {
   box-shadow:
@@ -136,8 +106,8 @@ a {
   text-align: center;
 }
 
-/* インラインSVGアイコン(Font Awesome svg-core のスタイル相当) */
-.svg-inline--fa {
+/* src/assets/icons のアイコン */
+svg[data-icon] {
   box-sizing: content-box;
   display: inline-block;
   height: 1em;

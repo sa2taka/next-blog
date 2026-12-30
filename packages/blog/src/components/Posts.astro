@@ -1,7 +1,6 @@
 ---
 import type { Post } from '@blog/libs/content';
 import PostItem from './PostItem.astro';
-import './Posts.css';
 
 interface Props {
   posts: Post[];
@@ -15,3 +14,13 @@ const { posts } = Astro.props;
     <PostItem post={post} />
   ))}
 </ul>
+
+<style>
+  .posts {
+    width: 100%;
+    position: relative;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    padding: 0;
+  }
+</style>
