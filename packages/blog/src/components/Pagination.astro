@@ -4,7 +4,6 @@ import ChevronRight from '@blog/assets/icons/chevron-right.svg';
 import { listPageUrl } from '@blog/libs/listPages';
 import type { Page } from 'astro';
 import Button from './Button.astro';
-import './Pagination.css';
 
 interface Props {
   listUrl: string;
@@ -64,3 +63,28 @@ const pageNumbers = Array.from({ length: lastPage }, (_, i) => i + 1);
     )}
   </ul>
 </nav>
+
+<style>
+  .pagination__item {
+    width: 32px;
+  }
+
+  .pagination {
+    align-items: center;
+    display: inline-flex;
+    list-style-type: none;
+    justify-content: center;
+    margin: 24px 0;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+  }
+
+  .pagination > li {
+    margin: 0 4px;
+  }
+
+  .pagination > li > :global(a) {
+    font-size: 14px;
+  }
+</style>

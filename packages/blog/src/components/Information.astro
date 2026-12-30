@@ -3,7 +3,6 @@ import { formatDateForMachine, formatDateWithDay } from '@blog/libs/formatDate';
 import type { Post } from '@blog/libs/content';
 import { getEntry } from 'astro:content';
 import AnimationLink from './AnimationLink.astro';
-import './PostArea.css';
 
 interface Props {
   post: Post;
@@ -38,3 +37,54 @@ const category = await getEntry(post.data.category);
     </time>
   </p>
 </div>
+
+<style>
+  .information {
+    padding: 8px 12px;
+    margin-bottom: 0;
+    margin-top: auto;
+    min-width: 80%;
+    overflow-wrap: break-word;
+    display: flex;
+    align-items: center;
+    flex-flow: column;
+  }
+
+  .information__category {
+    margin-bottom: 0px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .information__title {
+    font-size: 2em;
+    text-align: center;
+    margin: 0.4em auto;
+    line-height: 1.4em;
+    overflow-wrap: anywhere;
+    font-feature-settings: 'palt';
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  @media screen and (max-width: 768px) {
+    .information__title {
+      font-size: 1.4em;
+    }
+  }
+
+  .information__date {
+    font-size: 0.9em;
+    margin-bottom: 0;
+    margin-top: 0;
+  }
+
+  :global(.theme--dark) .information__date {
+    color: #ccc;
+  }
+
+  :global(.theme--light) .information__date {
+    color: #222;
+  }
+</style>

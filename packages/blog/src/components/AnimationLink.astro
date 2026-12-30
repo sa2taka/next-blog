@@ -1,6 +1,4 @@
 ---
-import './AnimationLink.css';
-
 interface Props {
   href: string;
   class?: string;
@@ -12,3 +10,35 @@ const { href, class: className } = Astro.props;
 <a href={href} class:list={[className, 'animation-link']}>
   <slot />
 </a>
+
+<style>
+  .animation-link {
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  :global(.theme--dark) .animation-link {
+    color: #eee;
+  }
+
+  :global(.theme--light) .animation-link {
+    color: #222;
+  }
+
+  .animation-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 1px;
+    background-color: var(--primary-color);
+    transition: 0.3s;
+    transform: translateX(-50%);
+    width: 0;
+  }
+
+  .animation-link:hover::after {
+    width: 100%;
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
 import type { CategoryWithPosts } from '@blog/libs/content';
 import Button from './Button.astro';
-import './CategoryArea.css';
 
 interface Props {
   categories: CategoryWithPosts[];
@@ -25,3 +24,16 @@ const { categories } = Astro.props;
     ))}
   </ul>
 </nav>
+
+<style>
+  .categories {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .category-button {
+    margin: 0.5em 8px;
+    padding: 0 8px;
+  }
+</style>

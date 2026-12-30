@@ -1,7 +1,6 @@
 ---
 import type { Til } from '@blog/libs/content';
 import TilItem from './TilItem.astro';
-import './Tils.css';
 
 interface Props {
   tils: Til[];
@@ -17,3 +16,18 @@ const { tils } = Astro.props;
     </li>
   ))}
 </ul>
+
+<style>
+  .tils {
+    width: 100%;
+    position: relative;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    padding: 0;
+  }
+
+  .tils__item {
+    list-style: none;
+    margin-top: 64px;
+  }
+</style>

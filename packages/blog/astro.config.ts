@@ -28,6 +28,8 @@ export default defineConfig({
   site: BASE_URL,
   outDir: './out',
   trailingSlash: 'always',
+  // 書いたとおりの詳細度のままスコープを付け、親から渡したクラスで子の見た目を上書きできるようにする
+  scopedStyleStrategy: 'where',
   build: {
     // CSS は全体でも圧縮後 5KB 未満なので、描画を止める往復をなくすことを優先する
     inlineStylesheets: 'always',
