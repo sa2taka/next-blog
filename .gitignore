@@ -47,5 +47,3 @@ yarn-error.log*
 
 public/workbox-*
 .firebase
-
-rss.xml
