@@ -1,13 +1,13 @@
 ---
 layout:      post
-title:       ブログって自分で作るもの? : Nuxt.js × Typescript × Contentful × エトセトラで1から作るブログ
+title:       'ブログって自分で作るもの? : Nuxt.js × Typescript × Contentful × エトセトラで1から作るブログ'
 author:      sa2taka
 category:    typescript
 tags:        nuxt,nuxtjs,typescript,contentful,vue,vuetify
 public:      true
 createdAt:   2020-04-25
 updatedAt:   2022-07-10
-latex:       undefined
+latex:       false
 description:
   ブログを作る、それはどこから? 私はNuxtとContentfulを使って今回は1からブログを作りました。今回の記事ではブログの構成の紹介をします  
 ---

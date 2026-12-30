@@ -7,7 +7,7 @@ tags:        React,VSCode
 public:      true
 createdAt:   2020-06-07
 updatedAt:   2021-11-15
-latex:       undefined
+latex:       false
 description:
   Reactでコードを書いてるときにindex.tsxのときはフォルダ名を、それ以外の場合はファイル名から拡張子を抜いた値をVSCodeのスニペットで利用したくなったので作成しました。  
 ---

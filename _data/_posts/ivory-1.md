@@ -7,7 +7,7 @@ tags:        React ,Electron,TypeScript,Ivory,Mastodon
 public:      true
 createdAt:   2020-05-22
 updatedAt:   2020-06-25
-latex:       undefined
+latex:       false
 description:
   マストドンクライアントを作ろう。そう思い立った翌日に、彼は荒野の中にいた。――Electronの環境構築って、案外面倒くさいんだな。彼は呟きながら、徹夜明けの耳に鳥の囀りを聞いた  
 ---

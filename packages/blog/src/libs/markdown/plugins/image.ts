@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import sizeOf from 'image-size';
-import { DATA_ROOT } from '@blog/libs/projectRoot';
+import { DATA_ROOT } from '../../projectRoot.ts';
 import type { MarkdownIt, Token } from 'markdown-it';
 import { join } from 'path';
 import fetchSync from 'sync-fetch';

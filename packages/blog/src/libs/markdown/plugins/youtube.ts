@@ -1,5 +1,5 @@
 import type { MarkdownIt } from 'markdown-it';
-import { escapeHtml } from '@blog/libs/escapeHtml';
+import { escapeHtml } from '../escapeHtml.ts';
 
 const YOUTUBE_IFRAME_TAG =
   /<iframe\b[^>]*\ssrc="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]+)[^>]*>/g;

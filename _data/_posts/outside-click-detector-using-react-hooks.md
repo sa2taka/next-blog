@@ -7,7 +7,7 @@ tags:        React,ReactHooks,TypeScript
 public:      true
 createdAt:   2020-09-27
 updatedAt:   2020-09-27
-latex:       undefined
+latex:       false
 description:
   React Hooksで簡単に要素の外側をクリックされた時に検知できる仕組みを作りました。  
 ---

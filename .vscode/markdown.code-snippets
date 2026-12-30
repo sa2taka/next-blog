@@ -20,7 +20,7 @@
     "body": [
       "---",
       "layout:      post",
-      "title:       $1",
+      "title:       '$1'",
       "category:    $2",
       "author:      sa2taka",
       "tags:        $3",
@@ -28,7 +28,7 @@
       "createdAt:   $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
       "updatedAt:   $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
       "latex:       false",
-      "description:",
+      "description: >-",
       "  $4 ",
       "---",
       "",
@@ -44,7 +44,7 @@
     "body": [
       "---",
       "layout:      til",
-      "title:       $1",
+      "title:       '$1'",
       "category:    $2",
       "createdAt:   $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
       "updatedAt:   $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",

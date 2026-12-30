@@ -1,36 +1,37 @@
 ---
-import { formatPostIndex } from '@blog/libs/formatPostIndex';
-import type { PostIndexItem } from '@blog/types/postIndex';
+import { groupHeadings } from '@blog/libs/headingTree';
+import type { MarkdownHeading } from 'astro';
 import './PostArea.css';
 
 interface Props {
-  index: PostIndexItem[];
+  headings: MarkdownHeading[];
 }
 
-const { index } = Astro.props;
-const formattedPostIndex = formatPostIndex(index);
+const sections = groupHeadings(Astro.props.headings);
 ---
 
-<nav class="post-index">
-  <span class="post-index__title">目次</span>
-  <ol class="post-index__list">
-    {formattedPostIndex.map((level1) => (
-      <li class="post-index__first">
-        <a href={`#${level1.title}`} class="post-index__link">
-          {level1.title}
-        </a>
-        {level1.child.length !== 0 && (
-          <ol class="post-index__sub-list">
-            {level1.child.map((level2) => (
-              <li class="post-index__second">
-                <a href={`#${level2.title}`} class="post-index__link">
-                  {level2.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        )}
-      </li>
-    ))}
-  </ol>
-</nav>
+{sections.length > 0 && (
+  <nav class="post-index">
+    <span class="post-index__title">目次</span>
+    <ol class="post-index__list">
+      {sections.map(({ heading, subheadings }) => (
+        <li class="post-index__first">
+          <a href={`#${heading.slug}`} class="post-index__link">
+            {heading.text}
+          </a>
+          {subheadings.length > 0 && (
+            <ol class="post-index__sub-list">
+              {subheadings.map(({ slug, text }) => (
+                <li class="post-index__second">
+                  <a href={`#${slug}`} class="post-index__link">
+                    {text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

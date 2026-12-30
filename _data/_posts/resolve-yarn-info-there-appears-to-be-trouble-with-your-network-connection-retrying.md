@@ -7,7 +7,7 @@ tags:        yarn ,エラー解決
 public:      true
 createdAt:   2020-05-22
 updatedAt:   2020-06-18
-latex:       undefined
+latex:       false
 description:
   yarnを行うと「info There appears to be trouble with your network connection. Retrying...」が出てくるので解決した。  
 ---

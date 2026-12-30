@@ -111,7 +111,7 @@ const pagePath = ['post', 'til']
 if (!pagePath) {
   console.error(
     slug
-      ? `ビルド結果にない記事: ${slug}(下書きは NODE_ENV=development でビルドする)`
+      ? `ビルド結果にない記事: ${slug}(下書きは yarn build --mode development でビルドする)`
       : '記事の slug を指定する'
   );
   process.exit(1);

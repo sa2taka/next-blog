@@ -7,7 +7,7 @@ tags:        Deno,Node,JavaScript,TypeScript
 public:      true
 createdAt:   2020-05-15
 updatedAt:   2020-05-15
-latex:       undefined
+latex:       false
 description:
   Node.jsの作者が新しく作ったJavaScriptおよびTypeScriptの実行環境であるDeno。そんなDenoのバージョン1がリリースされましたので、紹介とインストール、ハローワールドまで試してみました  
 ---

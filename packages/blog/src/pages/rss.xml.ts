@@ -1,28 +1,27 @@
 import rss, { type RSSFeedItem } from '@astrojs/rss';
 import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
 import { BLOG_DESCRIPTION, BLOG_TITLE } from '@blog/libs/const';
-import { fetchAllPost, fetchAllTil } from '@blog/libs/dataFetcher';
-import type { Post, Til } from '@blog/types/entry';
+import { getPosts, getTils, type Post, type Til } from '@blog/libs/content';
 import type { APIRoute } from 'astro';
 
 const postItem = (post: Post) => ({
-  title: post.title,
-  description: post.description,
-  link: `/post/${post.slug}`,
-  pubDate: new Date(post.createdAt),
+  title: post.data.title,
+  description: post.data.description ?? undefined,
+  link: `/post/${post.id}`,
+  pubDate: post.data.createdAt,
   categories: ['Post'],
 });
 
 const tilItem = (til: Til) => ({
-  title: til.title,
-  description: bodyExcerpt(til.body),
-  link: `/til/${til.slug}`,
-  pubDate: new Date(til.createdAt),
+  title: til.data.title,
+  description: bodyExcerpt(til.rendered?.html ?? ''),
+  link: `/til/${til.id}`,
+  pubDate: til.data.createdAt,
   categories: ['TIL'],
 });
 
 export const GET: APIRoute = async (context) => {
-  const [posts, tils] = await Promise.all([fetchAllPost(), fetchAllTil()]);
+  const [posts, tils] = await Promise.all([getPosts(), getTils()]);
   const items: RSSFeedItem[] = [
     ...posts.map(postItem),
     ...tils.map(tilItem),

@@ -1,10 +1,10 @@
 ---
-import type { Post } from '@blog/types/entry';
+import type { Post } from '@blog/libs/content';
 import PostItem from './PostItem.astro';
 import './Posts.css';
 
 interface Props {
-  posts: Omit<Post, 'body'>[];
+  posts: Post[];
 }
 
 const { posts } = Astro.props;

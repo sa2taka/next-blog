@@ -7,7 +7,7 @@ tags:        Java,Scala,Kotlin,JVM,Server,Web,Spring,Spring Boot,Play Framework,
 public:      true
 createdAt:   2020-05-03
 updatedAt:   2021-04-20
-latex:       undefined
+latex:       false
 description:
   Java、Scala、Kotlin。JVM上で動く言語の3つ。特にJavaとKotlinはAndroidで利用することが多いでしょう。ではこれらの言語、サーバーサイドでは一体どのようなフレームワークがあるのか、気になったので調べてみました。  
 ---

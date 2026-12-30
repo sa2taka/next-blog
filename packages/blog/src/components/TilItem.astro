@@ -1,15 +1,17 @@
 ---
 import { formatDate, formatDateForMachine } from '@blog/libs/formatDate';
-import type { TilWithRawHtml } from '@blog/types/entry';
+import type { Til } from '@blog/libs/content';
+import { render } from 'astro:content';
 import MarkdownBody from './MarkdownBody.astro';
 import './Tils.css';
 
 interface Props {
-  til: TilWithRawHtml;
+  til: Til;
 }
 
 const { til } = Astro.props;
-const createdAt = new Date(til.createdAt);
+const { title, category, createdAt } = til.data;
+const { Content } = await render(til);
 ---
 
 <article class="til-item">
@@ -17,12 +19,14 @@ const createdAt = new Date(til.createdAt);
     <time class="til-item__date" datetime={formatDateForMachine(createdAt)}>
       {formatDate(createdAt)}
     </time>
-    <span>{til.category}</span>
+    <span>{category}</span>
   </div>
   <h2>
-    <a href={`/til/${til.slug}/`} class="til-item__title">
-      {til.title}
+    <a href={`/til/${til.id}/`} class="til-item__title">
+      {title}
     </a>
   </h2>
-  <MarkdownBody rawHtml={til.rawHtml} />
+  <MarkdownBody>
+    <Content />
+  </MarkdownBody>
 </article>

@@ -1,4 +1,4 @@
-import { escapeHtml } from '@blog/libs/escapeHtml';
+import { escapeHtml } from '../escapeHtml.ts';
 
 /**
  * コンテナ用のレンダリング用。

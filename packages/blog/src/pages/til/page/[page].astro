@@ -5,11 +5,10 @@ import Tils from '@blog/components/Tils.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { generateTilsBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
 import { TIL_LIMIT } from '@blog/libs/const';
-import { fetchAllTil, fetchTils, fetchTilsCount } from '@blog/libs/dataFetcher';
-import { markdown } from '@blog/libs/markdown';
+import { getTils } from '@blog/libs/content';
 
 export async function getStaticPaths() {
-  const tils = await fetchAllTil();
+  const tils = await getTils();
   const allPage = Math.ceil(tils.length / TIL_LIMIT);
 
   return Array.from({ length: allPage }, (_, index) => ({
@@ -18,11 +17,7 @@ export async function getStaticPaths() {
 }
 
 const page = Number(Astro.params.page);
-const tils = (await fetchTils(page - 1, TIL_LIMIT)).map((til) => ({
-  ...til,
-  rawHtml: markdown.render(til.body),
-}));
-const count = await fetchTilsCount();
+const tils = await getTils();
 const breadcrumbsList = generateTilsBreadcrumbsList();
 ---
 
@@ -32,13 +27,13 @@ const breadcrumbsList = generateTilsBreadcrumbsList();
     baseUrl="/til/page"
     currentPage={page}
     limit={TIL_LIMIT}
-    postsCount={count}
+    postsCount={tils.length}
   />
-  <Tils tils={tils} />
+  <Tils tils={tils.slice((page - 1) * TIL_LIMIT, page * TIL_LIMIT)} />
   <Pagination
     baseUrl="/til/page"
     currentPage={page}
     limit={TIL_LIMIT}
-    postsCount={count}
+    postsCount={tils.length}
   />
 </BaseLayout>

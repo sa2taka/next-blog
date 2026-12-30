@@ -75,11 +75,11 @@ yarn optimize-images <slug> --write
 ### 4. Lighthouse で測る
 
 ```bash
-NODE_ENV=development yarn build
+yarn build --mode development
 node .claude/skills/optimize-article/scripts/lighthouse.mjs <slug>
 ```
 
-`NODE_ENV=development` にしないと、`public: false` の記事がビルドされない。
+`--mode development` を付けないと、`public: false` の記事がビルドされない。
 Lighthouse は `npx` で取得し、手元の Chrome で動く。
 
 モバイルとデスクトップの両方で、4 項目とも 100 を目指す。片方だけで出る問題もある。

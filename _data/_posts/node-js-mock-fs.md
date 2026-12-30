@@ -1,6 +1,6 @@
 ---
 layout:      post
-title:       Node.jsのfsモジュールをモックしてテストする: mock-fsモジュールのすゝめ
+title:       'Node.jsのfsモジュールをモックしてテストする: mock-fsモジュールのすゝめ'
 author:      sa2taka
 category:    typescript
 tags:        JavaScript,TypeScript,Node.js

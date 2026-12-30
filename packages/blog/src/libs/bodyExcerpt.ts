@@ -1,13 +1,12 @@
 import { convert } from 'html-to-text';
-import { markdown } from '@blog/libs/markdown';
 
 const EXCERPT_LENGTH = 200;
 
 /**
- * 記事本文の先頭を、Markdown や HTML の記法を除いた 1 行の文章として返す。
+ * 記事本文の HTML の先頭を、タグを除いた 1 行の文章として返す。
  */
-export const bodyExcerpt = (body: string): string => {
-  const text = convert(markdown.render(body), {
+export const bodyExcerpt = (html: string): string => {
+  const text = convert(html, {
     wordwrap: false,
     selectors: [
       { selector: 'a', options: { ignoreHref: true } },

@@ -1,17 +1,28 @@
-const loadCjsCompatibleModule = async <T,>(path: string) => {
-  const mod = (await import(path)) as T & { default?: T };
-  return mod.default ?? mod;
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { parseFrontmatter } from 'astro/markdown';
+import { markdown } from '../src/libs/markdown/markdownIt.ts';
+import { DATA_ROOT } from '../src/libs/projectRoot.ts';
+
+type Frontmatter = {
+  title: string;
+  category: string;
+  createdAt: Date;
+  public?: boolean;
 };
 
-const { fetchAllPost, fetchAllTil } = await loadCjsCompatibleModule<
-  typeof import('../src/libs/dataFetcher')
->('../src/libs/dataFetcher');
-const { markdown } = await loadCjsCompatibleModule<
-  typeof import('../src/libs/markdown')
->('../src/libs/markdown');
-
-const posts = await fetchAllPost();
-const tils = await fetchAllTil();
+const readArticles = async (directory: string, type: string) => {
+  const root = path.join(DATA_ROOT, directory);
+  const fileNames = await readdir(root);
+  return Promise.all(
+    fileNames.map(async (fileName) => {
+      const { frontmatter, content } = parseFrontmatter(
+        await readFile(path.join(root, fileName), 'utf-8')
+      );
+      return { ...(frontmatter as Frontmatter), body: content, type };
+    })
+  );
+};
 
 type CountResult = {
   words: number;
@@ -81,27 +92,15 @@ const count = (text: string): CountResult => {
   };
 };
 
-type Content = {
-  body: string;
-  title: string;
-  createdAt: number;
-  type: string;
-  category: string;
-};
+const articles = [
+  ...(await readArticles('_posts', 'post')).filter((post) => post.public),
+  ...(await readArticles('_til', 'til')),
+].toSorted((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
-const allItems = [
-  ...posts.map((v) => ({ ...v, type: 'post', category: v.category.slug })),
-  ...tils.map((v) => ({ ...v, type: 'til', category: v.category })),
-].toSorted(
-  (a: Content, b: Content) =>
-    new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-);
-
-const tsvLines = allItems.map((item: Content) => {
-  const { words, chars, sections, wordsPerSection, charsPerSection } = count(
-    item.body
-  );
-  return `${item.title}\t${item.type}\t${item.category}\t${new Date(item.createdAt).toISOString()}\t${words}\t${chars}\t${sections}\t${wordsPerSection}\t${charsPerSection}`;
+const tsvLines = articles.map(({ title, type, category, createdAt, body }) => {
+  const { words, chars, sections, wordsPerSection, charsPerSection } =
+    count(body);
+  return `${title}\t${type}\t${category}\t${createdAt.toISOString()}\t${words}\t${chars}\t${sections}\t${wordsPerSection}\t${charsPerSection}`;
 });
 
 const tsvContent = `Created\tType\tCategory\tCreatedAtd\tWords\tChars\tSections\tWordsPerSection\tCharsPerSection\n${tsvLines.join('\n')}`;

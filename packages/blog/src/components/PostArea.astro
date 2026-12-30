@@ -1,6 +1,6 @@
 ---
-import type { Post } from '@blog/types/entry';
-import type { PostIndexItem } from '@blog/types/postIndex';
+import type { Post } from '@blog/libs/content';
+import { render } from 'astro:content';
 import Information from './Information.astro';
 import MarkdownBody from './MarkdownBody.astro';
 import PostIndex from './PostIndex.astro';
@@ -8,15 +8,16 @@ import './PostArea.css';
 
 interface Props {
   post: Post;
-  rawHtml: string;
-  index: PostIndexItem[];
 }
 
-const { post, rawHtml, index } = Astro.props;
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
 ---
 
 <article class="article">
   <Information post={post} />
-  {index.length > 0 && <PostIndex index={index} />}
-  <MarkdownBody rawHtml={rawHtml} />
+  <PostIndex headings={headings} />
+  <MarkdownBody>
+    <Content />
+  </MarkdownBody>
 </article>

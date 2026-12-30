@@ -7,7 +7,7 @@ tags:        esbuild,javascript,typescript,google-cloud-function
 public:      true
 createdAt:   2020-06-23
 updatedAt:   2020-06-23
-latex:       undefined
+latex:       false
 description:
   話題のバンドラ、ESBuildでビルドして、Google Cloud Functionで実行してみました。  
 ---

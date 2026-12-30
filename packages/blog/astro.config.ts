@@ -2,7 +2,8 @@ import { copyFile } from 'node:fs/promises';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
-import { BASE_URL } from './src/libs/const';
+import { BASE_URL } from './src/libs/const.ts';
+import { markdownItProcessor } from './src/libs/markdown/processor.ts';
 
 const isListingPage = (page: string) =>
   /^\/(page|category)(\/|$)/.test(new URL(page).pathname);
@@ -30,6 +31,9 @@ export default defineConfig({
   build: {
     // CSS は全体でも圧縮後 5KB 未満なので、描画を止める往復をなくすことを優先する
     inlineStylesheets: 'always',
+  },
+  markdown: {
+    processor: markdownItProcessor(),
   },
   integrations: [
     sitemap({

@@ -1,27 +1,29 @@
 ---
 import { formatDate, formatDateForMachine } from '@blog/libs/formatDate';
-import type { Post } from '@blog/types/entry';
+import type { Post } from '@blog/libs/content';
+import { getEntry } from 'astro:content';
 import AnimationLink from './AnimationLink.astro';
 
 interface Props {
-  post: Omit<Post, 'body'>;
+  post: Post;
 }
 
 const { post } = Astro.props;
-const createdAt = new Date(post.createdAt);
+const { title, createdAt } = post.data;
+const category = await getEntry(post.data.category);
 ---
 
 <li class="post-item">
   <span>
     <AnimationLink
-      href={`/category/${post.category.slug}/`}
+      href={`/category/${category.id}/`}
       class="post-item__category secondary-text"
     >
-      {post.category.name}
+      {category.data.name}
     </AnimationLink>
   </span>
-  <a href={`/post/${post.slug}/`} class="post-item__title">
-    {post.title}
+  <a href={`/post/${post.id}/`} class="post-item__title">
+    {title}
   </a>
   <time class="post-item__date" datetime={formatDateForMachine(createdAt)}>
     {formatDate(createdAt)}
