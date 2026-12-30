@@ -1,8 +1,8 @@
 import type { MarkdownIt } from 'markdown-it';
-import { GrammarValue } from 'prismjs';
+import type { GrammarValue } from 'prismjs';
 
-import { escapeHtml } from '@blog/libs/escapeHtml';
-import prism from '@blog/libs/prism';
+import { escapeHtml } from '../escapeHtml.ts';
+import prism from '../prism.ts';
 
 export const codePlugin = (md: MarkdownIt) => {
   // code_blockではなくfence ruleにてcodeは拾われるらしい

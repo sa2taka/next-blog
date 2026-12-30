@@ -1,10 +1,10 @@
 ---
-import type { CategoryWithCount } from '@blog/libs/dataFetcher';
+import type { CategoryWithPosts } from '@blog/libs/content';
 import Button from './Button.astro';
 import './CategoryArea.css';
 
 interface Props {
-  categories: CategoryWithCount[];
+  categories: CategoryWithPosts[];
 }
 
 const { categories } = Astro.props;
@@ -12,14 +12,14 @@ const { categories } = Astro.props;
 
 <nav>
   <ul class="categories">
-    {categories.map((category) => (
+    {categories.map(({ category, posts }) => (
       <li>
         <Button
-          href={`/category/${category.element.slug}/1/`}
+          href={`/category/${category.id}/1/`}
           outlined
           class="category-button"
         >
-          {category.element.name} ({category.count})
+          {category.data.name} ({posts.length})
         </Button>
       </li>
     ))}

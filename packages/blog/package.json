@@ -7,14 +7,15 @@
     "type": "git",
     "url": "https://github.com/sa2taka/next-blog.git"
   },
+  "type": "module",
   "scripts": {
-    "dev": "npm-watch build-image & astro dev",
-    "build": "yarn build-image && astro build",
+    "dev": "npm-watch build-image & astro dev --force",
+    "build": "yarn build-image && astro build --force",
     "preview": "astro preview",
     "check": "astro check",
     "build-image": "node ./scripts/build-public-image.mjs",
     "optimize-images": "node ./scripts/optimize-article-images.mjs",
-    "test:scripts": "node --test \"scripts/**/*.test.mjs\""
+    "test:unit": "node --test \"{scripts,src}/**/*.test.{mjs,ts}\""
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",
@@ -33,10 +34,8 @@
     "markdown-it-container": "^4.0.0",
     "markdown-it-footnote": "^4.0.0",
     "markdown-it-imsize": "^2.0.1",
-    "markdown-it-sanitizer": "^0.4.3",
     "prismjs": "^1.28.0",
-    "sync-fetch": "^0.7.0",
-    "zod": "^4.0.0"
+    "sync-fetch": "^0.7.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -50,7 +49,6 @@
     "nodemon": "3.1.14",
     "npm-watch": "0.13.0",
     "sharp": "0.35.6",
-    "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
   "watch": {

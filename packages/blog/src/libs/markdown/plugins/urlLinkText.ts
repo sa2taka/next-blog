@@ -1,5 +1,5 @@
 import type { MarkdownIt } from 'markdown-it';
-import { escapeHtml } from '@blog/libs/escapeHtml';
+import { escapeHtml } from '../escapeHtml.ts';
 
 const URL_SCHEME = /^https?:\/\//i;
 

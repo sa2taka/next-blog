@@ -5,8 +5,8 @@ import { DEFAULT_TWITTER_IMAGE, resolveOgImageUrl } from './ogImage';
 type ArticleEntry = {
   title: string;
   ogImage?: string;
-  createdAt: number;
-  updatedAt: number;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export const blogPostingJsonLd = (entry: ArticleEntry, path: string) => ({
@@ -18,8 +18,8 @@ export const blogPostingJsonLd = (entry: ArticleEntry, path: string) => ({
   },
   headline: entry.title,
   image: [resolveOgImageUrl(entry.ogImage)],
-  datePublished: new Date(entry.createdAt).toISOString(),
-  dateModified: new Date(entry.updatedAt).toISOString(),
+  datePublished: entry.createdAt.toISOString(),
+  dateModified: entry.updatedAt.toISOString(),
   author: {
     '@type': 'Person',
     name: AUTHOR,

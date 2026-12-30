@@ -1,4 +1,4 @@
-import { Category, Post, Til, TilWithRawHtml } from '@blog/types/entry';
+import type { Category, Post, Til } from '@blog/libs/content';
 
 export interface BreadcrumbsItem {
   disabled: boolean;
@@ -50,24 +50,24 @@ export const generateCategoryBreadcrumbsList = (category: Category) => {
     disabled: true,
     exact: true,
     link: true,
-    text: category.name,
-    href: `/category/${category.slug}/1`,
+    text: category.data.name,
+    href: `/category/${category.id}/1`,
   };
   list.push(categoryItem);
 
   return list;
 };
 
-export const generatePostBreadcrumbsList = (post: Post) => {
-  const list: BreadcrumbsList = generateCategoryBreadcrumbsList(post.category);
+export const generatePostBreadcrumbsList = (post: Post, category: Category) => {
+  const list: BreadcrumbsList = generateCategoryBreadcrumbsList(category);
   list[list.length - 1].disabled = false;
 
   const postItem: BreadcrumbsItem = {
     disabled: true,
     exact: true,
     link: true,
-    text: post.title,
-    href: `/post/${post.slug}`,
+    text: post.data.title,
+    href: `/post/${post.id}`,
   };
   list.push(postItem);
 
@@ -80,14 +80,14 @@ export const generateTilsBreadcrumbsList = () => {
   return [topPageItem, item];
 };
 
-export const generateTilBreadcrumbsList = (til: Til | TilWithRawHtml) => {
+export const generateTilBreadcrumbsList = (til: Til) => {
   const list: BreadcrumbsList = [topPageItem, generateTilItem()];
   const categoryItem: BreadcrumbsItem = {
     disabled: true,
     exact: true,
     link: true,
-    text: til.title,
-    href: `/til/${til.slug}`,
+    text: til.data.title,
+    href: `/til/${til.id}`,
   };
   list.push(categoryItem);
 

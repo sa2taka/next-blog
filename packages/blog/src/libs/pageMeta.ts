@@ -20,8 +20,8 @@ export interface PageMeta {
 type ArticleEntry = {
   title: string;
   ogImage?: string;
-  createdAt: number;
-  updatedAt: number;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export const articlePageMeta = (
@@ -42,8 +42,8 @@ export const articlePageMeta = (
       : DEFAULT_OG_IMAGE_ALT,
     twitterCard: hasCustomOgImage ? 'summary_large_image' : 'summary',
     article: {
-      publishedTime: new Date(entry.createdAt).toISOString(),
-      modifiedTime: new Date(entry.updatedAt).toISOString(),
+      publishedTime: entry.createdAt.toISOString(),
+      modifiedTime: entry.updatedAt.toISOString(),
     },
   };
 };

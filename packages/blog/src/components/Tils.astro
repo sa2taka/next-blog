@@ -1,10 +1,10 @@
 ---
-import type { TilWithRawHtml } from '@blog/types/entry';
+import type { Til } from '@blog/libs/content';
 import TilItem from './TilItem.astro';
 import './Tils.css';
 
 interface Props {
-  tils: TilWithRawHtml[];
+  tils: Til[];
 }
 
 const { tils } = Astro.props;

@@ -1,39 +1,19 @@
-import fetchSync from 'sync-fetch';
-import type { MarkdownIt } from 'markdown-it';
-import { escapeHtml } from '@blog/libs/escapeHtml';
-import { DATA_ROOT } from '@blog/libs/projectRoot';
-import prism from '@blog/libs/prism';
-import crypto from 'crypto';
-import fs from 'fs';
-import { dirname, extname, join } from 'path';
+import crypto from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, extname, join } from 'node:path';
+import type { MarkdownIt, Token } from 'markdown-it';
+import { DATA_ROOT } from '../../projectRoot.ts';
+import { escapeHtml } from '../escapeHtml.ts';
+import prism from '../prism.ts';
 
-// fetchSyncの同時実行数を制限するための設定
-const FETCH_SYNC_INTERVAL = 100; // ミリ秒
-const FETCH_SYNC_MAX_RETRIES = 100; // 最大リトライ回数
-const MAX_CONCURRENT_FETCHES = 1; // 同時に実行可能なfetchSyncの最大数
+const TOKEN_TYPE = 'github_embed';
+const PERMALINK =
+  /^https:\/\/github\.com\/(?<owner>[^/]+)\/(?<repo>[^/]+)\/blob\/(?<ref>[^/]+)\/(?<path>[^#?]+)/i;
+const LINE_RANGE = /#L(\d+)(?:C\d+)?(?:-L(\d+)(?:C\d+)?)?$/;
 
-// 現在実行中のfetchSyncの数
-let currentFetchCount = 0;
-
-// キャッシュディレクトリのパス
 const CACHE_DIR = join(DATA_ROOT, '_caches', 'github');
 
-const generateHashFromUrl = (url: string): string => {
-  return crypto.createHash('sha256').update(url).digest('hex');
-};
-
-const getCacheFilePath = (url: string): string => {
-  const hash = generateHashFromUrl(url);
-  return join(CACHE_DIR, `${hash}.json`);
-};
-
-const cacheExists = (url: string): boolean => {
-  const cacheFilePath = getCacheFilePath(url);
-  return fs.existsSync(cacheFilePath);
-};
-
-// キャッシュに保存するデータの型定義
-type GitHubEmbedCache = {
+type GitHubSource = {
   lines: string[];
   language: string;
   path: string;
@@ -41,326 +21,173 @@ type GitHubEmbedCache = {
   repo: string;
 };
 
-type ParsedGitHubBlobUrl = {
-  owner: string;
-  repo: string;
-  ref: string;
-  path: string;
+const LANGUAGE_BY_EXTENSION: Record<string, string> = {
+  cjs: 'javascript',
+  cs: 'csharp',
+  html: 'markup',
+  js: 'javascript',
+  kt: 'kotlin',
+  kts: 'kotlin',
+  md: 'markdown',
+  mjs: 'javascript',
+  mts: 'typescript',
+  rb: 'ruby',
+  sh: 'bash',
+  svg: 'markup',
+  ts: 'typescript',
+  xml: 'xml-doc',
+  yml: 'yaml',
 };
 
-const readFromCache = (url: string): GitHubEmbedCache | null => {
+const detectLanguage = (path: string): string => {
+  const extension = extname(path).slice(1).toLowerCase();
+  return LANGUAGE_BY_EXTENSION[extension] ?? extension;
+};
+
+const cacheFilePath = (permalink: string): string => {
+  const hash = crypto.createHash('sha256').update(permalink).digest('hex');
+  return join(CACHE_DIR, `${hash}.json`);
+};
+
+const readCache = async (
+  permalink: string
+): Promise<GitHubSource | undefined> => {
   try {
-    const cacheFilePath = getCacheFilePath(url);
-    const cacheData = fs.readFileSync(cacheFilePath, 'utf-8');
-    return JSON.parse(cacheData) as GitHubEmbedCache;
-  } catch (error) {
-    console.error('[GitHub Embed] Failed to read from cache:', error);
-    return null;
+    return JSON.parse(
+      await readFile(cacheFilePath(permalink), 'utf-8')
+    ) as GitHubSource;
+  } catch {
+    // まだないときと、ほかの記事の変換が書き込んでいる途中のときは、取得し直す
+    return undefined;
   }
 };
 
-const writeToCache = (url: string, data: GitHubEmbedCache): boolean => {
+const writeCache = async (permalink: string, source: GitHubSource) => {
+  const filePath = cacheFilePath(permalink);
   try {
-    const cacheFilePath = getCacheFilePath(url);
-    fs.mkdirSync(dirname(cacheFilePath), { recursive: true });
-    fs.writeFileSync(cacheFilePath, JSON.stringify(data, null, 2), 'utf-8');
-    return true;
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, JSON.stringify(source, null, 2));
   } catch (error) {
-    console.error('[GitHub Embed] Failed to write to cache:', error);
-    return false;
+    console.warn(`[github-embed] cannot cache "${permalink}":`, error);
   }
 };
 
-const acquireFetchPermission = (): boolean => {
-  if (currentFetchCount < MAX_CONCURRENT_FETCHES) {
-    currentFetchCount++;
-    return true;
-  }
-  return false;
-};
-
-const releaseFetchPermission = (): void => {
-  if (currentFetchCount > 0) {
-    currentFetchCount--;
-  }
-};
-
-const waitForFetchPermission = (): void => {
-  let retries = 0;
-
-  while (retries < FETCH_SYNC_MAX_RETRIES) {
-    if (acquireFetchPermission()) {
-      return;
-    }
-
-    const startTime = Date.now();
-    while (Date.now() - startTime < FETCH_SYNC_INTERVAL) {
-      // ビジーウェイト（同期的な待機）
-    }
-
-    retries++;
-  }
-
-  currentFetchCount++;
-};
-
-const parseGitHubBlobUrl = (permalink: string): ParsedGitHubBlobUrl => {
-  const url = new URL(permalink);
-  const segments = url.pathname.split('/').filter(Boolean);
-
-  if (segments.length < 5 || segments[2] !== 'blob') {
-    throw new Error(`Unsupported GitHub blob URL: ${permalink}`);
-  }
-
-  const [owner, repo, , ref, ...filePathSegments] = segments;
-
-  if (filePathSegments.length === 0) {
-    throw new Error(
-      `GitHub blob URL does not contain a file path: ${permalink}`
-    );
+const fetchSource = async (permalink: string): Promise<GitHubSource> => {
+  const { owner, repo, ref, path } = permalink.match(PERMALINK)!.groups!;
+  const response = await fetch(
+    `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${path}`
+  );
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
   }
 
   return {
+    lines: (await response.text()).split(/\r?\n/),
+    language: detectLanguage(path),
+    path,
     owner,
     repo,
-    ref,
-    path: filePathSegments.join('/'),
   };
 };
 
-const detectLanguageFromFilePath = (filePath: string): string => {
-  const extension = extname(filePath).slice(1).toLowerCase();
-
-  const languageByExtension: Record<string, string> = {
-    cjs: 'javascript',
-    cs: 'csharp',
-    html: 'markup',
-    java: 'java',
-    js: 'javascript',
-    json: 'json',
-    jsx: 'jsx',
-    kt: 'kotlin',
-    kts: 'kotlin',
-    md: 'markdown',
-    mjs: 'javascript',
-    mts: 'typescript',
-    rb: 'ruby',
-    regex: 'regex',
-    scala: 'scala',
-    scss: 'scss',
-    sh: 'bash',
-    sql: 'sql',
-    svg: 'markup',
-    ts: 'typescript',
-    tsx: 'tsx',
-    xml: 'xml-doc',
-    yml: 'yaml',
-    yaml: 'yaml',
-  };
-
-  return languageByExtension[extension] ?? extension;
-};
-
-const fetchPermalink = (permalink: string): GitHubEmbedCache => {
-  if (cacheExists(permalink)) {
-    const cachedData = readFromCache(permalink);
-
-    if (!cachedData) {
-      throw new Error('Invalid cache data');
-    }
-
-    return cachedData;
+const loadSource = async (permalink: string): Promise<GitHubSource> => {
+  const cached = await readCache(permalink);
+  if (cached) {
+    return cached;
   }
 
-  let hasFetchPermission = false;
-
-  try {
-    waitForFetchPermission();
-    hasFetchPermission = true;
-
-    if (cacheExists(permalink)) {
-      const cachedData = readFromCache(permalink);
-      if (cachedData) {
-        return cachedData;
-      }
-    }
-
-    const { owner, repo, ref, path: filePath } = parseGitHubBlobUrl(permalink);
-    const rawFileUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${filePath}`;
-    const response = fetchSync(rawFileUrl);
-
-    if (!response.ok) {
-      throw new Error(
-        `Failed to fetch GitHub blob contents: ${response.status} ${response.statusText}`
-      );
-    }
-
-    const fileContents = response.text();
-
-    const result: GitHubEmbedCache = {
-      lines: fileContents.split(/\r?\n/),
-      language: detectLanguageFromFilePath(filePath),
-      path: filePath,
-      owner,
-      repo,
-    };
-
-    writeToCache(permalink, result);
-
-    return result;
-  } finally {
-    if (hasFetchPermission) {
-      releaseFetchPermission();
-    }
-  }
+  const source = await fetchSource(permalink);
+  await writeCache(permalink, source);
+  return source;
 };
 
-const githubPermalinkRegexp = /^https:\/\/github.com\/[^/]+\/[^/]+\/blob\/.+/i;
-const isGithubPermaLink = (url: string): boolean => {
-  return githubPermalinkRegexp.test(url);
-};
+const renderLink = (permalink: string) =>
+  `<a href="${escapeHtml(permalink)}">${escapeHtml(permalink)}</a>`;
 
-const getLineRange = (url: string): { start: number; end: number } | null => {
-  const m = url.match(/#L(\d+)(?:C\d+)?(?:-L(\d+)(?:C\d+)?)?$/);
-  if (!m) {
-    return null;
-  }
+const renderCodeBlock = (permalink: string, source: GitHubSource) => {
+  const { lines, owner, repo, path } = source;
+  const range = permalink.match(LINE_RANGE);
+  const start = Number(range?.[1] ?? 1);
+  const end = Number(range?.[2] ?? range?.[1] ?? lines.length);
 
-  return { start: Number(m[1]), end: m[2] ? Number(m[2]) : Number(m[1]) };
-};
-
-const generateGitHubCodeBlock = ({
-  url,
-  lang,
-  lines,
-  hasLineRange,
-  start,
-  end,
-  owner,
-  repo,
-  path,
-}: {
-  url: string;
-  lang: string;
-  lines: string[];
-  hasLineRange: boolean;
-  start: number;
-  end: number;
-  owner: string;
-  repo: string;
-  path: string;
-}) => {
-  lang = lang.toLowerCase();
-
-  let value: string;
   const code = lines.slice(start - 1, end).join('\n');
+  const language = source.language.toLowerCase();
+  const grammar = prism.languages[language];
+  const highlighted = grammar
+    ? prism.highlight(code, grammar, language)
+    : escapeHtml(code);
 
-  if (prism.languages[lang]) {
-    value = prism.highlight(code, prism.languages[lang], lang);
-  } else {
-    value = escapeHtml(code);
-    lang = '';
-  }
-
-  const filePath = `${owner}/${repo}/${path}`;
-
-  const lineNumbers = Array.from({ length: end - start + 1 }, (_, i) => {
-    return `<span>${start + i}</span>`;
-  }).join('\n');
+  const lineNumbers = Array.from(
+    { length: end - start + 1 },
+    (_, index) => `<span>${start + index}</span>`
+  ).join('\n');
+  const lineLabel =
+    start === end ? `Line ${start}` : `Lines ${start} to ${end}`;
 
   return `<div class="github-code-block">
   <div class="header">
     <div class="github-logo-area"><img src="/github-mark-white.svg" alt="GitHubのMark" class="github-logo" /></div>
-    <p class="link-area"><a href="${escapeHtml(url)}">${escapeHtml(filePath)}</a></p>
-    <p class="details-area">${hasLineRange ? (start === end ? `Line ${start}` : `Lines ${start} to ${end}`) : ''}</p>
+    <p class="link-area"><a href="${escapeHtml(permalink)}">${escapeHtml(`${owner}/${repo}/${path}`)}</a></p>
+    <p class="details-area">${range ? lineLabel : ''}</p>
   </div>
   <div class="code-area">
     <div class="line-numbers"  onScroll='this.nextElementSibling.scrollTop=this.scrollTop'>${lineNumbers}</div>
-    <code class="${lang !== '' ? `language-${lang}` : 'language-plaintext'}" onScroll='this.previousElementSibling.scrollTop=this.scrollTop'>${value}</code>
+    <code class="language-${grammar ? language : 'plaintext'}" onScroll='this.previousElementSibling.scrollTop=this.scrollTop'>${highlighted}</code>
   </div>
 </div>`;
 };
 
-const hasExpanded = (tokens: any[], idx: number): boolean => {
-  const content = tokens[idx]?.content;
-  return (
-    isGithubPermaLink(content) &&
-    // NOTE: 同一行にテキストが複数ある場合はデフォルトの展開しない
-    tokens.filter((token) => token.type === 'text').length === 1
-  );
+/** 段落の文字列が GitHub のパーマリンク 1 つだけなら、そのリンクの文字列の位置を返す。 */
+const findSolePermalink = (children: Token[]): number | undefined => {
+  const texts = children.filter(({ type }) => type === 'text');
+  const index = children.indexOf(texts[0]);
+  const isSoleLink =
+    texts.length === 1 &&
+    children[index - 1]?.type === 'link_open' &&
+    children[index + 1]?.type === 'link_close';
+
+  return isSoleLink && PERMALINK.test(texts[0].content) ? index : undefined;
 };
 
-export const githubPermaLinkEmbedPlugin = (md: MarkdownIt) => {
-  const defaultTextRender =
-    md.renderer.rules.text ||
-    function (tokens, idx) {
-      return escapeHtml(tokens[idx].content);
-    };
-
-  md.renderer.rules.text = (...[tokens, idx, options, env, self]) => {
-    const url = tokens[idx].content;
-    if (!hasExpanded(tokens, idx)) {
-      return defaultTextRender(tokens, idx, options, env, self);
+/**
+ * GitHub のパーマリンクだけの段落を、そのコードの埋め込みに置き換えるプラグイン。
+ * コードの取得は非同期なので、変換の前に loadGitHubEmbeds を呼ぶ。
+ */
+export const githubEmbedPlugin = (md: MarkdownIt) => {
+  md.core.ruler.push(TOKEN_TYPE, (state) => {
+    for (const { children } of state.tokens) {
+      const textIndex = findSolePermalink(children ?? []);
+      if (!children || textIndex === undefined) {
+        continue;
+      }
+      const embed = new state.Token(TOKEN_TYPE, '', 0);
+      embed.content = children[textIndex].content;
+      // link_open、text、link_close の 3 つを置き換える
+      children.splice(textIndex - 1, 3, embed);
     }
+  });
 
-    let data: GitHubEmbedCache;
-    try {
-      data = fetchPermalink(url);
-    } catch (error) {
-      console.error(`[GitHub Embed] Failed to expand permalink ${url}:`, error);
-      return defaultTextRender(tokens, idx, options, env, self);
-    }
-
-    const { lines, language, owner, repo, path } = data;
-    const lineRange = getLineRange(url);
-    const { start, end } = lineRange ?? { start: 1, end: lines.length };
-    return generateGitHubCodeBlock({
-      url,
-      lang: language,
-      lines,
-      hasLineRange: Boolean(lineRange),
-      start,
-      end,
-      owner,
-      repo,
-      path,
-    });
+  md.renderer.rules[TOKEN_TYPE] = (tokens, index) => {
+    const { content, meta } = tokens[index];
+    return meta?.source
+      ? renderCodeBlock(content, meta.source as GitHubSource)
+      : renderLink(content);
   };
+};
 
-  // NOTE: linkifyで付与されるリンクを無効化する
-  const defaultLinkOpenRender =
-    md.renderer.rules.link_open ||
-    function (tokens, idx, options, _env, self) {
-      return self.renderToken(tokens, idx, options);
-    };
+/** 埋め込むコードを読み込む。取得できなければ、ただのリンクとして表示する。 */
+export const loadGitHubEmbeds = async (tokens: Token[]) => {
+  const embeds = tokens
+    .flatMap(({ children }) => children ?? [])
+    .filter(({ type }) => type === TOKEN_TYPE);
 
-  md.renderer.rules.link_open = (...[tokens, idx, options, env, self]) => {
-    if (tokens[idx].markup !== 'linkify') {
-      return defaultLinkCloseRender(tokens, idx, options, env, self);
-    }
-
-    if (hasExpanded(tokens, idx + 1)) {
-      return '';
-    }
-
-    return defaultLinkOpenRender(tokens, idx, options, env, self);
-  };
-
-  const defaultLinkCloseRender =
-    md.renderer.rules.link_close ||
-    function (tokens, idx, options, _env, self) {
-      return self.renderToken(tokens, idx, options);
-    };
-
-  md.renderer.rules.link_close = (...[tokens, idx, options, env, self]) => {
-    if (tokens[idx].markup !== 'linkify') {
-      return defaultLinkCloseRender(tokens, idx, options, env, self);
-    }
-
-    if (hasExpanded(tokens, idx - 1)) {
-      return '';
-    }
-
-    return defaultLinkOpenRender(tokens, idx, options, env, self);
-  };
+  await Promise.all(
+    embeds.map(async (embed) => {
+      try {
+        embed.meta = { source: await loadSource(embed.content) };
+      } catch (error) {
+        console.warn(`[github-embed] skip "${embed.content}":`, error);
+      }
+    })
+  );
 };

@@ -1,34 +1,46 @@
-import type { MarkdownIt } from 'markdown-it';
+import type { MarkdownHeading } from 'astro';
+import type { MarkdownIt, Token } from 'markdown-it';
+
+const HEADING_TAG = /^h([1-6])$/;
+
+const toHeadingId = (inline: Token) => inline.content.replaceAll('`', '');
+
+const toPlainText = (inline: Token) =>
+  (inline.children ?? [])
+    .filter(({ type }) => type === 'text' || type === 'code_inline')
+    .map(({ content }) => content)
+    .join('');
 
 /**
- * headingタグのレベルを変更するプラグイン。
+ * 見出しのレベルを 1 つ下げ、見出しの文字列を id にするプラグイン。
  *
- * Markdownにおける # は h1 として扱われるが、h1 は記事タイトル一つのみとしするため、
- * h2にレベルを変更する。同様にすべてのレベルを1つずつ下げる。
+ * h1 は記事のタイトルだけに使うので、Markdown の # は h2 にする。
  */
-export const headerPlugin = (md: MarkdownIt) => {
-  md.renderer.rules.heading_open = (...[tokens, idx, options, , self]) => {
-    const tag = tokens[idx].tag;
-    const content = tokens[idx + 1].content;
-    const m = tag.match(/^h([123456])$/);
-    if (m) {
-      const headerIndex = Number(m[1]);
-      const newIndex = headerIndex < 6 ? headerIndex + 1 : 6;
-      return `<h${newIndex} id="${content.replace(/`/g, '')}">`;
-    } else {
-      return self.renderToken(tokens, idx, options);
-    }
-  };
-
-  md.renderer.rules.heading_close = (...[tokens, idx, options, , self]) => {
-    const tag = tokens[idx].tag;
-    const m = tag.match(/^h([123456])$/);
-    if (m) {
-      const headerIndex = Number(m[1]);
-      const newIndex = headerIndex < 6 ? headerIndex + 1 : 6;
-      return `</h${newIndex}>`;
-    } else {
-      return self.renderToken(tokens, idx, options);
-    }
-  };
+export const headingPlugin = (md: MarkdownIt) => {
+  md.core.ruler.push('article_heading', ({ tokens }) => {
+    tokens.forEach((token, index) => {
+      if (token.type !== 'heading_open' && token.type !== 'heading_close') {
+        return;
+      }
+      token.tag = token.tag.replace(
+        HEADING_TAG,
+        (_, level: string) => `h${Math.min(Number(level) + 1, 6)}`
+      );
+      if (token.type === 'heading_open') {
+        token.attrSet('id', toHeadingId(tokens[index + 1]));
+      }
+    });
+  });
 };
+
+/** 目次に使う見出しを、本文に出てくる順に返す。 */
+export const collectHeadings = (tokens: Token[]): MarkdownHeading[] =>
+  tokens.flatMap((token, index) =>
+    token.type === 'heading_open'
+      ? {
+          depth: Number(token.tag.match(HEADING_TAG)?.[1]),
+          slug: toHeadingId(tokens[index + 1]),
+          text: toPlainText(tokens[index + 1]),
+        }
+      : []
+  );

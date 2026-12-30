@@ -1,6 +1,7 @@
 ---
 import { formatDateForMachine, formatDateWithDay } from '@blog/libs/formatDate';
-import type { Post } from '@blog/types/entry';
+import type { Post } from '@blog/libs/content';
+import { getEntry } from 'astro:content';
 import AnimationLink from './AnimationLink.astro';
 import './PostArea.css';
 
@@ -9,21 +10,21 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const createdAt = new Date(post.createdAt);
-const updatedAt = new Date(post.updatedAt);
+const { title, createdAt, updatedAt } = post.data;
+const category = await getEntry(post.data.category);
 ---
 
 <div class="information">
   <span>
     <AnimationLink
-      href={`/category/${post.category.slug}/`}
+      href={`/category/${category.id}/`}
       class="secondary-text information__category"
     >
-      {post.category.name}
+      {category.data.name}
     </AnimationLink>
   </span>
 
-  <h1 class="information__title">{post.title}</h1>
+  <h1 class="information__title">{title}</h1>
   <p class="information__date">
     作成日:{' '}
     <time datetime={formatDateForMachine(createdAt)}>

@@ -2,19 +2,17 @@
 import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
 import TilItem from '@blog/components/TilItem.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
-import { generateTilBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
 import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
-import { fetchAllTil } from '@blog/libs/dataFetcher';
-import { markdown } from '@blog/libs/markdown';
+import { generateTilBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
+import { getTils, type Til } from '@blog/libs/content';
 import { articlePageMeta } from '@blog/libs/pageMeta';
 import { blogPostingJsonLd } from '@blog/libs/seo';
-import type { Til } from '@blog/types/entry';
 
 export async function getStaticPaths() {
-  const tils = await fetchAllTil();
+  const tils = await getTils();
 
   return tils.map((til) => ({
-    params: { slug: til.slug },
+    params: { slug: til.id },
     props: { til },
   }));
 }
@@ -24,12 +22,13 @@ interface Props {
 }
 
 const { til } = Astro.props;
-const tilWithRawHtml = { ...til, rawHtml: markdown.render(til.body) };
-const breadcrumbsList = generateTilBreadcrumbsList(til);
-const meta = articlePageMeta(til, bodyExcerpt(til.body));
+const description = bodyExcerpt(til.rendered?.html ?? '');
 ---
 
-<BaseLayout {...meta} jsonLd={blogPostingJsonLd(til, Astro.url.pathname)}>
-  <Breadcrumbs list={breadcrumbsList} />
-  <TilItem til={tilWithRawHtml} />
+<BaseLayout
+  {...articlePageMeta(til.data, description)}
+  jsonLd={blogPostingJsonLd(til.data, Astro.url.pathname)}
+>
+  <Breadcrumbs list={generateTilBreadcrumbsList(til)} />
+  <TilItem til={til} />
 </BaseLayout>

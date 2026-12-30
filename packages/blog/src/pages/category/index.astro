@@ -3,9 +3,9 @@ import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
 import CategoryArea from '@blog/components/CategoryArea.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { generateCategoriesBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
-import { fetchCategoriesWithCount } from '@blog/libs/dataFetcher';
+import { getCategoriesWithPosts } from '@blog/libs/content';
 
-const categories = await fetchCategoriesWithCount();
+const categories = await getCategoriesWithPosts();
 const breadcrumbsList = generateCategoriesBreadcrumbsList();
 ---
 
