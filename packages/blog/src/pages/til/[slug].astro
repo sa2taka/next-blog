@@ -5,6 +5,7 @@ import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
 import { generateTilBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
 import { getTils, type Til } from '@blog/libs/content';
+import { getOgImageUrl } from '@blog/libs/ogImage';
 import { articlePageMeta } from '@blog/libs/pageMeta';
 import { blogPostingJsonLd } from '@blog/libs/seo';
 
@@ -23,11 +24,12 @@ interface Props {
 
 const { til } = Astro.props;
 const description = bodyExcerpt(til.rendered?.html ?? '');
+const ogImage = til.data.ogImage && (await getOgImageUrl(til.data.ogImage));
 ---
 
 <BaseLayout
-  {...articlePageMeta(til.data, description)}
-  jsonLd={blogPostingJsonLd(til.data, Astro.url.pathname)}
+  {...articlePageMeta(til.data, description, ogImage)}
+  jsonLd={blogPostingJsonLd(til.data, Astro.url.pathname, ogImage)}
 >
   <Breadcrumbs list={generateTilBreadcrumbsList(til)} />
   <TilItem til={til} />

@@ -1,4 +1,6 @@
 ---
+import logo from '@blog/assets/logo.png';
+import { Image } from 'astro:assets';
 import AnimationLink from './AnimationLink.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import './Header.css';
@@ -7,15 +9,13 @@ import './Header.css';
 <header class="site-header sheet">
   <div class="site-header__box">
     <a class="site-header__title" href="/">
-      <picture style="width: 20.88px; height: 36px">
-        <source
-          srcset="/icon.webp"
-          type="image/webp"
-          width="20.88"
-          height="36"
-        />
-        <img src="/icon.png" width="20.88" height="36" alt="logo" />
-      </picture>
+      <Image
+        src={logo}
+        alt="logo"
+        layout="none"
+        loading="eager"
+        class="site-header__logo"
+      />
       <h1 class="site-header__title-text">言葉の向こうに世界を見る</h1>
     </a>
     <div class="site-header__spacer"></div>

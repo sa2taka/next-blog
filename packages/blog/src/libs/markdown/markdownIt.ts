@@ -7,7 +7,6 @@ import imsize from 'markdown-it-imsize';
 import markdownItContainer from 'markdown-it-container';
 import { codePlugin, inlineCodePlugin } from './plugins/code.ts';
 import { headingPlugin } from './plugins/heading.ts';
-import { imageSizeRenderPlugin, webpConvertPlugin } from './plugins/image.ts';
 import { mathPlugin } from './plugins/math.ts';
 import { containerRenderer } from './plugins/container.ts';
 import { githubEmbedPlugin } from './plugins/githubEmbed.ts';
@@ -27,8 +26,6 @@ export const markdown = new MarkdownIt({
   .use(footnote)
   .use(imsize, { autofill: true })
   .use(headingPlugin)
-  .use(webpConvertPlugin)
-  .use(imageSizeRenderPlugin)
   .use(markdownItContainer, '', containerRenderer)
   .use(youtubePreviewPlugin)
   .use(urlLinkTextPlugin)

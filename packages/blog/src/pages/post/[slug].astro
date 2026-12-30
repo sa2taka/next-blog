@@ -5,6 +5,7 @@ import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
 import { generatePostBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
 import { getPosts, type Post } from '@blog/libs/content';
+import { getOgImageUrl } from '@blog/libs/ogImage';
 import { articlePageMeta } from '@blog/libs/pageMeta';
 import { blogPostingJsonLd } from '@blog/libs/seo';
 import { getEntry } from 'astro:content';
@@ -26,11 +27,12 @@ const { post } = Astro.props;
 const category = await getEntry(post.data.category);
 const description =
   post.data.description || bodyExcerpt(post.rendered?.html ?? '');
+const ogImage = post.data.ogImage && (await getOgImageUrl(post.data.ogImage));
 ---
 
 <BaseLayout
-  {...articlePageMeta(post.data, description)}
-  jsonLd={blogPostingJsonLd(post.data, Astro.url.pathname)}
+  {...articlePageMeta(post.data, description, ogImage)}
+  jsonLd={blogPostingJsonLd(post.data, Astro.url.pathname, ogImage)}
   katex={post.data.latex}
 >
   <Breadcrumbs list={generatePostBreadcrumbsList(post, category)} />

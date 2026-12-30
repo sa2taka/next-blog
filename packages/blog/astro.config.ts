@@ -35,6 +35,10 @@ export default defineConfig({
   markdown: {
     processor: markdownItProcessor(),
   },
+  image: {
+    service: { entrypoint: './src/libs/imageService.ts' },
+    layout: 'constrained',
+  },
   integrations: [
     sitemap({
       changefreq: 'monthly',

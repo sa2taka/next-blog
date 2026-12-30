@@ -7,9 +7,7 @@ import path from 'path';
 import {
   collectArticleImages,
   findImageProblems,
-  toWebpFileName,
 } from './libs/article-images.mjs';
-import { convertImage } from './libs/convert-image.mjs';
 import {
   containsMetadata,
   describeSize,
@@ -18,7 +16,6 @@ import {
 
 const DATA_ROOT = path.join(import.meta.dirname, '../../../_data');
 const IMAGE_ROOT = path.join(DATA_ROOT, '_images');
-const PUBLISHED_ROOT = path.join(import.meta.dirname, '../public/images');
 
 // これより効果が小さいときは、画質を落としてまで置き換えない
 const MIN_REDUCTION_RATIO = 0.1;
@@ -30,24 +27,18 @@ const findArticlePath = (slug) =>
 
 const toKB = (bytes) => `${Math.round(bytes / 1024)}KB`;
 
-/** 多くのブラウザが実際に読み込む WebP のサイズ */
-const measurePublishedBytes = async (image) =>
-  (await convertImage(image)).webpImage.length;
-
 const planImage = async (fileName) => {
   const original = fs.readFileSync(path.join(IMAGE_ROOT, fileName));
-  const originalBytes = await measurePublishedBytes(original);
-  const unchanged = { fileName, note: `変更なし ${toKB(originalBytes)}` };
+  const unchanged = { fileName, note: `変更なし ${toKB(original.length)}` };
 
   const optimized = await optimizeImage(original);
   if (!optimized) {
     return unchanged;
   }
 
-  const optimizedBytes = await measurePublishedBytes(optimized);
   const removesMetadata = await containsMetadata(original);
   const isMuchSmaller =
-    optimizedBytes <= originalBytes * (1 - MIN_REDUCTION_RATIO);
+    optimized.length <= original.length * (1 - MIN_REDUCTION_RATIO);
   if (!removesMetadata && !isMuchSmaller) {
     return unchanged;
   }
@@ -58,7 +49,7 @@ const planImage = async (fileName) => {
   const reason = removesMetadata ? '(メタデータを削除)' : '';
   return {
     fileName,
-    note: `${before} ${toKB(originalBytes)} → ${after} ${toKB(optimizedBytes)}${reason}`,
+    note: `${before} ${toKB(original.length)} → ${after} ${toKB(optimized.length)}${reason}`,
     original,
     optimized,
   };
@@ -67,11 +58,6 @@ const planImage = async (fileName) => {
 const replaceImage = ({ fileName, original, optimized }, backupRoot) => {
   fs.writeFileSync(path.join(backupRoot, fileName), original);
   fs.writeFileSync(path.join(IMAGE_ROOT, fileName), optimized);
-
-  // build-public-image.mjs は生成済みの画像を作り直さない
-  for (const published of [fileName, toWebpFileName(fileName)]) {
-    fs.rmSync(path.join(PUBLISHED_ROOT, published), { force: true });
-  }
 };
 
 const args = process.argv.slice(2);

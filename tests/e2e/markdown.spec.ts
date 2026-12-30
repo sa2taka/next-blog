@@ -22,7 +22,7 @@ test('an image reserves its display height before it loads', async ({
   page,
 }) => {
   // 応答を返さず、読み込み中のままにする
-  await page.route('**/images/**', () => {});
+  await page.route('**/_astro/*.webp', () => {});
   await page.goto('/til/2025-05-06-diff-on-github/', {
     waitUntil: 'domcontentloaded',
   });

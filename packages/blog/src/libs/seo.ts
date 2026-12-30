@@ -1,15 +1,18 @@
 import type { BreadcrumbsList } from './breadcrumbsGenerator';
 import { AUTHOR, BASE_URL } from './const';
-import { DEFAULT_TWITTER_IMAGE, resolveOgImageUrl } from './ogImage';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from './ogImage';
 
 type ArticleEntry = {
   title: string;
-  ogImage?: string;
   createdAt: Date;
   updatedAt: Date;
 };
 
-export const blogPostingJsonLd = (entry: ArticleEntry, path: string) => ({
+export const blogPostingJsonLd = (
+  entry: ArticleEntry,
+  path: string,
+  ogImage = DEFAULT_OG_IMAGE
+) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   mainEntityOfPage: {
@@ -17,7 +20,7 @@ export const blogPostingJsonLd = (entry: ArticleEntry, path: string) => ({
     '@id': new URL(path, BASE_URL).toString(),
   },
   headline: entry.title,
-  image: [resolveOgImageUrl(entry.ogImage)],
+  image: [ogImage],
   datePublished: entry.createdAt.toISOString(),
   dateModified: entry.updatedAt.toISOString(),
   author: {
