@@ -1,4 +1,4 @@
-import type { BreadcrumbsList } from './breadcrumbsGenerator';
+import type { Breadcrumb } from './breadcrumbs';
 import { AUTHOR, BASE_URL } from './const';
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from './ogImage';
 
@@ -37,7 +37,7 @@ export const blogPostingJsonLd = (
   },
 });
 
-export const breadcrumbListJsonLd = (list: BreadcrumbsList) => ({
+export const breadcrumbListJsonLd = (list: Breadcrumb[]) => ({
   '@context': 'http://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: list.map((item, index) => ({

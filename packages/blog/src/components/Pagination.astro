@@ -1,25 +1,21 @@
 ---
-import { withTrailingSlash } from '@blog/libs/url';
+import { listPageUrl } from '@blog/libs/listPages';
+import type { Page } from 'astro';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import './Pagination.css';
 
 interface Props {
-  currentPage: number;
-  limit: number;
-  postsCount: number;
-  baseUrl: string;
+  listUrl: string;
+  page: Pick<Page, 'currentPage' | 'lastPage'>;
 }
 
-const { currentPage, limit, postsCount, baseUrl } = Astro.props;
+const { listUrl, page } = Astro.props;
+const { currentPage, lastPage } = page;
 
-const maxPage = Math.ceil(postsCount / limit);
 const isFirstPage = currentPage === 1;
-const isLastPage = currentPage === maxPage;
-const pages = Array.from({ length: maxPage }, (_, i) => i + 1);
-
-const pageLink = (page: number) =>
-  withTrailingSlash(`${withTrailingSlash(baseUrl)}${page}`);
+const isLastPage = currentPage === lastPage;
+const pageNumbers = Array.from({ length: lastPage }, (_, i) => i + 1);
 ---
 
 <nav aria-label="ページネーションナビゲーション">
@@ -29,7 +25,7 @@ const pageLink = (page: number) =>
         <Button
           icon
           xSmall
-          href={pageLink(currentPage - 1)}
+          href={listPageUrl(listUrl, currentPage - 1)}
           aria-label="前のページ"
         >
           <Icon name="chevronLeft" />
@@ -38,16 +34,16 @@ const pageLink = (page: number) =>
     ) : (
       <li class="pagination__item" aria-label="empty area" />
     )}
-    {pages.map((page) => (
+    {pageNumbers.map((pageNumber) => (
       <li class="pagination__item">
         <Button
           icon
           outlined
           small
-          disabled={page === currentPage}
-          href={pageLink(page)}
+          disabled={pageNumber === currentPage}
+          href={listPageUrl(listUrl, pageNumber)}
         >
-          {page}
+          {pageNumber}
         </Button>
       </li>
     ))}
@@ -56,7 +52,7 @@ const pageLink = (page: number) =>
         <Button
           icon
           xSmall
-          href={pageLink(currentPage + 1)}
+          href={listPageUrl(listUrl, currentPage + 1)}
           aria-label="次のページ"
         >
           <Icon name="chevronRight" />

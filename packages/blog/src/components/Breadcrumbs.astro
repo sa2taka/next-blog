@@ -1,12 +1,11 @@
 ---
-import type { BreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
+import type { Breadcrumb } from '@blog/libs/breadcrumbs';
 import { breadcrumbListJsonLd } from '@blog/libs/seo';
-import { withTrailingSlash } from '@blog/libs/url';
 import Icon from './Icon.astro';
 import './Breadcrumbs.css';
 
 interface Props {
-  list: BreadcrumbsList;
+  list: Breadcrumb[];
 }
 
 const { list } = Astro.props;
@@ -31,7 +30,7 @@ const { list } = Astro.props;
             />
           )}
         </span>
-        <a href={withTrailingSlash(item.href)} class="breadcrumbs__link">
+        <a href={item.href} class="breadcrumbs__link">
           {item.text}
         </a>
       </li>

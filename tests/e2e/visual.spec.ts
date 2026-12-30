@@ -42,7 +42,7 @@ const pageSnapshots: PageSnapshot[] = [
   },
   {
     name: 'category-git',
-    path: '/category/git/1/',
+    path: '/category/git/',
     fullPage: true,
     ready: async (page) => {
       await expect(page.getByRole('heading', { name: 'Git' })).toBeVisible();

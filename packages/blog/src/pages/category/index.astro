@@ -2,15 +2,14 @@
 import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
 import CategoryArea from '@blog/components/CategoryArea.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
-import { generateCategoriesBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
+import { categoryListBreadcrumbs } from '@blog/libs/breadcrumbs';
 import { getCategoriesWithPosts } from '@blog/libs/content';
 
 const categories = await getCategoriesWithPosts();
-const breadcrumbsList = generateCategoriesBreadcrumbsList();
 ---
 
 <BaseLayout title="カテゴリ" noindex>
-  <Breadcrumbs list={breadcrumbsList} />
+  <Breadcrumbs list={categoryListBreadcrumbs()} />
   <h2 class="page-title">カテゴリ</h2>
   <CategoryArea categories={categories} />
 </BaseLayout>

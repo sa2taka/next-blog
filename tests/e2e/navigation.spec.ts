@@ -42,7 +42,7 @@ test('opening a category from the global navigation lists its article', async ({
     .getByRole('link', { name: memoCategoryLinkName })
     .click();
 
-  await expect(page).toHaveURL(/\/category\/memo\/1\/?$/);
+  await expect(page).toHaveURL(/\/category\/memo\/$/);
   await expect(page.getByRole('heading', { name: 'チラシの裏' })).toBeVisible();
   await expect(page.getByRole('link', { name: postTitle })).toBeVisible();
 });

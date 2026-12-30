@@ -3,7 +3,7 @@ import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
 import PostArea from '@blog/components/PostArea.astro';
 import BaseLayout from '@blog/layouts/BaseLayout.astro';
 import { bodyExcerpt } from '@blog/libs/bodyExcerpt';
-import { generatePostBreadcrumbsList } from '@blog/libs/breadcrumbsGenerator';
+import { postBreadcrumbs } from '@blog/libs/breadcrumbs';
 import { getPosts, type Post } from '@blog/libs/content';
 import { getOgImageUrl } from '@blog/libs/ogImage';
 import { articlePageMeta } from '@blog/libs/pageMeta';
@@ -35,6 +35,6 @@ const ogImage = post.data.ogImage && (await getOgImageUrl(post.data.ogImage));
   jsonLd={blogPostingJsonLd(post.data, Astro.url.pathname, ogImage)}
   katex={post.data.latex}
 >
-  <Breadcrumbs list={generatePostBreadcrumbsList(post, category)} />
+  <Breadcrumbs list={postBreadcrumbs(post, category)} />
   <PostArea post={post} />
 </BaseLayout>

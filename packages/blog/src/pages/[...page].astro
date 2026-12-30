@@ -1,0 +1,28 @@
+---
+import Pagination from '@blog/components/Pagination.astro';
+import Posts from '@blog/components/Posts.astro';
+import BaseLayout from '@blog/layouts/BaseLayout.astro';
+import { POSTS_LIMIT } from '@blog/libs/const';
+import { getPosts } from '@blog/libs/content';
+import { placeUnderPageDirectory } from '@blog/libs/listPages';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  placeUnderPageDirectory(
+    paginate(await getPosts(), { pageSize: POSTS_LIMIT })
+  )) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const isFirstPage = page.currentPage === 1;
+---
+
+<BaseLayout
+  title={isFirstPage ? undefined : `${page.currentPage} ページ目`}
+  noindex={!isFirstPage}
+>
+  <Pagination listUrl="/" page={page} />
+  <Posts posts={page.data} />
+  <Pagination listUrl="/" page={page} />
+</BaseLayout>
