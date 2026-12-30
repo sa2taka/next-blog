@@ -12,27 +12,29 @@ const markdownIn = (directory: string) =>
 
 const posts = defineCollection({
   loader: markdownIn('_posts'),
-  schema: z.object({
-    title: z.string().min(1),
-    description: z.string().nullable(),
-    category: reference('categories'),
-    public: z.boolean(),
-    latex: z.boolean(),
-    createdAt: z.date(),
-    updatedAt: z.date(),
-    ogImage: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      description: z.string().nullable(),
+      category: reference('categories'),
+      public: z.boolean(),
+      latex: z.boolean(),
+      createdAt: z.date(),
+      updatedAt: z.date(),
+      ogImage: image().optional(),
+    }),
 });
 
 const tils = defineCollection({
   loader: markdownIn('_til'),
-  schema: z.object({
-    title: z.string().min(1),
-    category: z.string().min(1),
-    createdAt: z.date(),
-    updatedAt: z.date(),
-    ogImage: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      category: z.string().min(1),
+      createdAt: z.date(),
+      updatedAt: z.date(),
+      ogImage: image().optional(),
+    }),
 });
 
 const categories = defineCollection({

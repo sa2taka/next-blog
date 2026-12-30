@@ -9,11 +9,10 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "npm-watch build-image & astro dev --force",
-    "build": "yarn build-image && astro build --force",
+    "dev": "astro dev --force",
+    "build": "astro build --force",
     "preview": "astro preview",
     "check": "astro check",
-    "build-image": "node ./scripts/build-public-image.mjs",
     "optimize-images": "node ./scripts/optimize-article-images.mjs",
     "test:unit": "node --test \"{scripts,src}/**/*.test.{mjs,ts}\""
   },
@@ -22,20 +21,12 @@
     "@astrojs/sitemap": "3.7.8",
     "@iktakahiro/markdown-it-katex": "^4.0.1",
     "astro": "7.5.3",
-    "glob": "^15.0.0",
-    "image-size": "^2.0.0",
-    "imagemin": "^9.0.0",
-    "imagemin-gifsicle": "^7.0.0",
-    "imagemin-mozjpeg": "^10.0.0",
-    "imagemin-pngquant": "^10.0.0",
-    "imagemin-webp": "^8.0.0",
     "katex": "0.19.4",
     "markdown-it": "^15.0.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-footnote": "^4.0.0",
     "markdown-it-imsize": "^2.0.1",
-    "prismjs": "^1.28.0",
-    "sync-fetch": "^0.7.0"
+    "prismjs": "^1.28.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -43,15 +34,9 @@
     "@types/html-to-text": "9.0.4",
     "@types/node": "26.6.12",
     "@types/prismjs": "1.26.6",
-    "@types/sync-fetch": "0.4.4",
     "gifsicle": "7.0.1",
     "html-to-text": "10.0.1",
-    "nodemon": "3.1.14",
-    "npm-watch": "0.13.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3"
-  },
-  "watch": {
-    "build-image": "../../_data/_images/**/*"
   }
 }

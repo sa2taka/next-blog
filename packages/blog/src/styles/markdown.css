@@ -78,9 +78,7 @@
   content: '―― ';
 }
 
-.post-body picture,
-.post-body img,
-.post-body source[type='image/webp'] {
+.post-body img {
   display: block;
   max-width: min(100%, 800px);
   height: auto;

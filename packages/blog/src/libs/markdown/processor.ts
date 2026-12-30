@@ -1,4 +1,5 @@
 import type { MarkdownProcessor } from 'astro/markdown';
+import { prepareImages } from './images.ts';
 import { markdown } from './markdownIt.ts';
 import { loadGitHubEmbeds } from './plugins/githubEmbed.ts';
 import { collectHeadings } from './plugins/heading.ts';
@@ -13,16 +14,19 @@ export const markdownItProcessor = (): MarkdownProcessor => ({
   name: 'markdown-it',
   options: {},
   createRenderer: async () => ({
-    render: async (content, { frontmatter = {} } = {}) => {
+    render: async (content, { fileURL, frontmatter = {} } = {}) => {
       const env = {};
       const tokens = markdown.parse(content, env);
-      await loadGitHubEmbeds(tokens);
+      const [localImagePaths] = await Promise.all([
+        prepareImages(tokens, fileURL),
+        loadGitHubEmbeds(tokens),
+      ]);
 
       return {
         code: markdown.renderer.render(tokens, markdown.options, env),
         metadata: {
           headings: collectHeadings(tokens),
-          localImagePaths: [],
+          localImagePaths,
           remoteImagePaths: [],
           frontmatter,
         },

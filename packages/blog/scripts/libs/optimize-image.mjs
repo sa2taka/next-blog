@@ -1,9 +1,8 @@
 import { execFile } from 'child_process';
 import gifsicle from 'gifsicle';
 import sharp from 'sharp';
+import { DISPLAY_LIMIT } from '../../src/libs/markdown/images.ts';
 
-// markdown.css の .post-body img と image.ts の MAX_DISPLAY_* に揃える
-const DISPLAY_LIMIT = { width: 800, height: 640 };
 const HIGH_DENSITY_LIMIT = {
   width: DISPLAY_LIMIT.width * 2,
   height: DISPLAY_LIMIT.height * 2,
@@ -23,7 +22,7 @@ const runGifsicle = (gif, args) =>
   });
 
 /**
- * GIF は WebP にすると画面録画で数倍に膨らむので、GIF のまま縮める。
+ * GIF はビルドで変換せずにそのまま出すので、ここで縮める。
  * 高解像度の画面でも文字が読めることを確かめたうえで、表示サイズまで落としている。
  */
 const optimizeGif = (gif) =>

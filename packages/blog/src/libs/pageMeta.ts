@@ -1,4 +1,4 @@
-import { DEFAULT_OG_IMAGE_ALT, resolveOgImageUrl } from './ogImage';
+import { DEFAULT_OG_IMAGE_ALT } from './ogImage';
 
 export interface PageMeta {
   title?: string;
@@ -19,31 +19,25 @@ export interface PageMeta {
 
 type ArticleEntry = {
   title: string;
-  ogImage?: string;
   createdAt: Date;
   updatedAt: Date;
 };
 
 export const articlePageMeta = (
   entry: ArticleEntry,
-  description: string
-): PageMeta => {
-  const hasCustomOgImage = Boolean(entry.ogImage);
-
-  return {
-    title: entry.title,
-    description,
-    ogTitle: entry.title,
-    ogType: 'article',
-    // 記事固有の画像がないときは既定値に任せ、X には正方形の既定画像を出す
-    ogImage: hasCustomOgImage ? resolveOgImageUrl(entry.ogImage) : undefined,
-    ogImageAlt: hasCustomOgImage
-      ? `${entry.title} の OGP 画像`
-      : DEFAULT_OG_IMAGE_ALT,
-    twitterCard: hasCustomOgImage ? 'summary_large_image' : 'summary',
-    article: {
-      publishedTime: entry.createdAt.toISOString(),
-      modifiedTime: entry.updatedAt.toISOString(),
-    },
-  };
-};
+  description: string,
+  ogImage: string | undefined
+): PageMeta => ({
+  title: entry.title,
+  description,
+  ogTitle: entry.title,
+  ogType: 'article',
+  // 記事固有の画像がないときは既定値に任せ、X には正方形の既定画像を出す
+  ogImage,
+  ogImageAlt: ogImage ? `${entry.title} の OGP 画像` : DEFAULT_OG_IMAGE_ALT,
+  twitterCard: ogImage ? 'summary_large_image' : 'summary',
+  article: {
+    publishedTime: entry.createdAt.toISOString(),
+    modifiedTime: entry.updatedAt.toISOString(),
+  },
+});

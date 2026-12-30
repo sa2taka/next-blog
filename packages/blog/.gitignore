@@ -37,6 +37,5 @@ yarn-error.log*
 .env*
 
 public/workbox-*
-public/images
 
 .firebase

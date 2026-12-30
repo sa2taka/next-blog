@@ -67,28 +67,10 @@ const problemCases = [
     expected: /ファイルがない/,
   },
   {
-    condition: 'the extension is not published by the build',
-    image: { src: '../_images/a.jpeg', alt: '図', fileName: 'a.jpeg' },
-    existing: ['a.jpeg'],
-    expected: /公開されない/,
-  },
-  {
-    condition: 'the extension is in upper case',
-    image: { src: '../_images/a.PNG', alt: '図', fileName: 'a.PNG' },
-    existing: ['a.PNG'],
-    expected: /公開されない/,
-  },
-  {
     condition: 'the file name contains a colon',
     image: { src: '../_images/a:b.png', alt: '図', fileName: 'a:b.png' },
     existing: ['a:b.png'],
     expected: /Windows/,
-  },
-  {
-    condition: 'another image would produce the same WebP',
-    image: { src: '../_images/a.png', alt: '図', fileName: 'a.png' },
-    existing: ['a.png', 'a.gif'],
-    expected: /a\.gif と WebP/,
   },
 ];
 
