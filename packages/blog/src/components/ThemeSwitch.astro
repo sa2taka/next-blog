@@ -1,13 +1,14 @@
 ---
+import Moon from '@blog/assets/icons/moon.svg';
+import Sun from '@blog/assets/icons/sun.svg';
 import Button from './Button.astro';
-import Icon from './Icon.astro';
 import './ThemeSwitch.css';
 ---
 
 <div class="tooltip theme-switch__to-light">
   <div>
     <Button icon small aria-label="ライトモードへ" data-theme-switch="light">
-      <Icon name="moon" />
+      <Moon />
     </Button>
   </div>
   <div class="tooltip__content">
@@ -17,7 +18,7 @@ import './ThemeSwitch.css';
 <div class="tooltip theme-switch__to-dark">
   <div>
     <Button icon small aria-label="ダークモードへ" data-theme-switch="dark">
-      <Icon name="sun" />
+      <Sun />
     </Button>
   </div>
   <div class="tooltip__content">

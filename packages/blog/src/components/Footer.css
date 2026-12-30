@@ -27,10 +27,18 @@
   align-items: center;
 }
 
-.site-footer__x-icon {
+.site-footer__icon {
+  padding-right: 3px;
+}
+
+.site-footer__icon--x {
   color: #fff;
 }
 
-.theme--light .site-footer__x-icon {
+.theme--light .site-footer__icon--x {
   color: #000;
+}
+
+.site-footer__icon--rss {
+  color: #f26522;
 }

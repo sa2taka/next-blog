@@ -136,8 +136,8 @@ a {
   text-align: center;
 }
 
-/* インラインSVGアイコン(Font Awesome svg-core のスタイル相当) */
-.svg-inline--fa {
+/* src/assets/icons のアイコン */
+svg[data-icon] {
   box-sizing: content-box;
   display: inline-block;
   height: 1em;

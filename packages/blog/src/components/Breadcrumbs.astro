@@ -1,7 +1,7 @@
 ---
+import CircleChevronRight from '@blog/assets/icons/circle-chevron-right.svg';
 import type { Breadcrumb } from '@blog/libs/breadcrumbs';
 import { breadcrumbListJsonLd } from '@blog/libs/seo';
-import Icon from './Icon.astro';
 import './Breadcrumbs.css';
 
 interface Props {
@@ -21,14 +21,7 @@ const { list } = Astro.props;
     {list.map((item, index) => (
       <li class="breadcrumbs__item">
         <span class="breadcrumbs__separator">
-          {index !== 0 && (
-            <Icon
-              name="circleChevronRight"
-              class="breadcrumbs__arrow"
-              style="margin-top:1px"
-              height={16}
-            />
-          )}
+          {index !== 0 && <CircleChevronRight class="breadcrumbs__arrow" />}
         </span>
         <a href={item.href} class="breadcrumbs__link">
           {item.text}
