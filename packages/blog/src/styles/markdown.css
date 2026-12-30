@@ -70,6 +70,11 @@
   margin-bottom: 0.4em;
 }
 
+/* Markdownの項目間に空行があると、項目の文が<p>になる。脚注は段落の余白で区切る */
+.post-body li:not(.footnote-item) > p {
+  margin-bottom: 0.4em;
+}
+
 .post-body blockquote p.author {
   text-align: right;
 }
