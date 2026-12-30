@@ -7,7 +7,7 @@ tags:        line,TypeScript
 public:      true
 createdAt:   2020-07-05
 updatedAt:   2022-07-10
-latex:       undefined
+latex:       false
 description:
   Line。日々通知が来る方が少ないこのサービス。毎日朝に可愛い女の子がメッセージを送ってくれる。そんな妄想をしながら作りました。  
 ---

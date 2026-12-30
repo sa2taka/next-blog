@@ -7,7 +7,7 @@ tags:        Node,Windows
 public:      true
 createdAt:   2020-05-20
 updatedAt:   2020-05-22
-latex:       undefined
+latex:       false
 description:
   これ記事にする必要なくない? ってぐらい薄い生地。ピザでも作れそう  
 ---

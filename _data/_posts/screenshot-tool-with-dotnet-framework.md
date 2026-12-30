@@ -7,7 +7,7 @@ tags:        C#,.NET Framework
 public:      true
 createdAt:   2020-08-21
 updatedAt:   2020-08-21
-latex:       undefined
+latex:       false
 description:
   .NET Frameworkを利用して、Windowsのスクリーンショットを撮るツールを作成したときの記録です。  
 ---

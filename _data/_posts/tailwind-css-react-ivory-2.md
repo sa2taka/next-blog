@@ -7,7 +7,7 @@ tags:        tailwind.css,ivory
 public:      true
 createdAt:   2020-05-31
 updatedAt:   2020-05-31
-latex:       undefined
+latex:       false
 description:
   ReactのUIフレームワークに対して今ひとつ最適解を選べないとっぷらは、Tailwind.cssを利用することにした。これは、その時の記録……。  
 ---

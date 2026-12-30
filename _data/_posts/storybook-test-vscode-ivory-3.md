@@ -7,7 +7,7 @@ tags:        Sotrybook,React,Jest,Enzyme,VSCode,ivory
 public:      true
 createdAt:   2020-06-06
 updatedAt:   2020-06-07
-latex:       undefined
+latex:       false
 description:
   ivory開発三日目にしてStorybookとTestの設定を行いました。便利なVSCodeのスニペットの設定もしました。  
 ---

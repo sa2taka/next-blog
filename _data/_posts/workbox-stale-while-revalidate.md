@@ -7,7 +7,7 @@ tags:        Nuxt,Workbox
 public:      true
 createdAt:   2020-05-24
 updatedAt:   2020-05-24
-latex:       undefined
+latex:       false
 description:
   PWAのオフライン対応をより簡単に行えるWorkbox。Workboxのキャッシュ戦略の中の「Stale-While-Revalidate」パターンにおいて、裏でデータを取得したときに通知を受け取り、それを元に画面の再描画を行うまでの方法を記載しました。  
 ---
