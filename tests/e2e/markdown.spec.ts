@@ -115,3 +115,26 @@ test('when a display formula directly follows a list item, should render the for
     page.getByRole('math').filter({ hasText: 'D(E(M))' })
   ).toHaveCount(1);
 });
+
+test('when blank lines separate list items, should space a nested list like its siblings', async ({
+  page,
+}) => {
+  await page.goto('/post/design-prevent-worst-case/');
+  const gapBetween = async (upper: string, lower: string) => {
+    const upperBox = await page.getByText(upper, { exact: true }).boundingBox();
+    const lowerBox = await page.getByText(lower, { exact: true }).boundingBox();
+    if (!upperBox || !lowerBox) throw new Error('list item is not visible');
+    return lowerBox.y - (upperBox.y + upperBox.height);
+  };
+
+  const parentToChild = await gapBetween(
+    '機能的リスクの例',
+    '申請が承認されず、誰にもアサインされないまま放置される'
+  );
+  const childToChild = await gapBetween(
+    '申請が承認されず、誰にもアサインされないまま放置される',
+    '担当者が二重にアサインされる'
+  );
+
+  expect(parentToChild).toBeCloseTo(childToChild, 0);
+});
