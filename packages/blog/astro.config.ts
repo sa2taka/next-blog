@@ -34,6 +34,7 @@ export default defineConfig({
     // CSS は全体でも圧縮後 5KB 未満なので、描画を止める往復をなくすことを優先する
     inlineStylesheets: 'always',
   },
+  prefetch: { prefetchAll: true },
   markdown: {
     processor: markdownItProcessor(),
   },
