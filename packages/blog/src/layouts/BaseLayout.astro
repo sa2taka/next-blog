@@ -90,6 +90,12 @@ const isDefaultOgImage = ogImageUrl === DEFAULT_OG_IMAGE;
     <meta name="twitter:site" content={TWITTER_SITE} />
     {article && <meta name="twitter:creator" content={TWITTER_SITE} />}
     <link rel="canonical" href={pageUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={BLOG_TITLE}
+      href="/rss.xml"
+    />
     {jsonLd && (
       <script
         type="application/ld+json"
