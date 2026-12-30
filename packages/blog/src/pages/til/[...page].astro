@@ -1,0 +1,30 @@
+---
+import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
+import Pagination from '@blog/components/Pagination.astro';
+import Tils from '@blog/components/Tils.astro';
+import BaseLayout from '@blog/layouts/BaseLayout.astro';
+import { tilListBreadcrumbs } from '@blog/libs/breadcrumbs';
+import { TIL_LIMIT } from '@blog/libs/const';
+import { getTils } from '@blog/libs/content';
+import { placeUnderPageDirectory } from '@blog/libs/listPages';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  placeUnderPageDirectory(
+    paginate(await getTils(), { pageSize: TIL_LIMIT })
+  )) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const title =
+  page.currentPage === 1 ? 'TIL' : `TIL ${page.currentPage} ページ目`;
+---
+
+<BaseLayout title={title}>
+  <Breadcrumbs list={tilListBreadcrumbs()} />
+  <Pagination listUrl="/til/" page={page} />
+  <div class="page-title">TIL</div>
+  <Tils tils={page.data} />
+  <Pagination listUrl="/til/" page={page} />
+</BaseLayout>

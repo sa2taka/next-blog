@@ -1,0 +1,43 @@
+---
+import Breadcrumbs from '@blog/components/Breadcrumbs.astro';
+import Pagination from '@blog/components/Pagination.astro';
+import Posts from '@blog/components/Posts.astro';
+import BaseLayout from '@blog/layouts/BaseLayout.astro';
+import { categoryBreadcrumbs } from '@blog/libs/breadcrumbs';
+import { POSTS_LIMIT } from '@blog/libs/const';
+import { getCategoriesWithPosts } from '@blog/libs/content';
+import { placeUnderPageDirectory } from '@blog/libs/listPages';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const categories = await getCategoriesWithPosts();
+
+  return categories.flatMap(({ category, posts }) =>
+    placeUnderPageDirectory(
+      paginate(posts, {
+        pageSize: POSTS_LIMIT,
+        params: { slug: category.id },
+        props: { category },
+      })
+    )
+  );
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { category, page } = Astro.props;
+const { name } = category.data;
+const listUrl = `/category/${category.id}/`;
+const title =
+  page.currentPage === 1
+    ? `${name} カテゴリ`
+    : `${name} カテゴリ ${page.currentPage} ページ目`;
+---
+
+<BaseLayout title={title} noindex>
+  <Breadcrumbs list={categoryBreadcrumbs(category)} />
+  <Pagination listUrl={listUrl} page={page} />
+  <h2 class="page-title">{name}</h2>
+  <Posts posts={page.data} />
+  <Pagination listUrl={listUrl} page={page} />
+</BaseLayout>

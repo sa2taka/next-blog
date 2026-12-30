@@ -17,7 +17,7 @@ test('post list pagination names the arrow link to the previous page', async ({
 
   await page.getByRole('link', { name: '前のページ' }).first().click();
 
-  await expect(page).toHaveURL(/\/page\/1\/?$/);
+  await expect(page).toHaveURL('/');
 });
 
 test('til detail page presents the note as an article', async ({ page }) => {

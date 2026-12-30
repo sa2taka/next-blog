@@ -15,7 +15,7 @@ const { categories } = Astro.props;
     {categories.map(({ category, posts }) => (
       <li>
         <Button
-          href={`/category/${category.id}/1/`}
+          href={`/category/${category.id}/`}
           outlined
           class="category-button"
         >

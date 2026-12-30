@@ -6,7 +6,7 @@ import { BASE_URL } from './src/libs/const.ts';
 import { markdownItProcessor } from './src/libs/markdown/processor.ts';
 
 const isListingPage = (page: string) =>
-  /^\/(page|category)(\/|$)/.test(new URL(page).pathname);
+  /^\/category\/|\/page\/\d+\/$/.test(new URL(page).pathname);
 
 /**
  * robots.txt とフィードテストが参照する /sitemap.xml を、
