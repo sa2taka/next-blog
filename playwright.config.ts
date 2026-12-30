@@ -38,7 +38,7 @@ export default defineConfig({
   webServer: skipWebServer
     ? undefined
     : {
-        command: 'NODE_ENV=production yarn build && yarn serve:blog-static',
+        command: 'yarn build && yarn serve:blog-static',
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 5 * 60 * 1000,

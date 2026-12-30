@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "yarn workspace blog run dev",
     "build": "yarn workspace blog run build",
-    "start": "yarn workspace blog run start",
     "lint": "yarn workspace blog check && oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -19,9 +18,7 @@
     "optimize-images": "yarn workspace blog run optimize-images",
     "test:unit": "yarn workspace blog run test:unit",
     "test:e2e": "playwright test",
-    "test:e2e:update": "playwright test --update-snapshots",
-    "build:all": "yarn workspaces run build",
-    "image-manager": "yarn workspace image-manager-server dev & yarn workspace image-manager-client dev"
+    "test:e2e:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

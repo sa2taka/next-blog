@@ -11,9 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/yarn-prepare
-      - name: yarn build
-        run: |
-          NODE_ENV=production yarn build
+      - run: yarn build
   lint:
     runs-on: ubuntu-latest
 
@@ -39,8 +37,7 @@ jobs:
       - name: Install Playwright browsers
         run: yarn playwright install --with-deps chromium
       - name: Run E2E and VRT
-        run: |
-          NODE_ENV=production yarn test:e2e
+        run: yarn test:e2e
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
