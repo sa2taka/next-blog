@@ -1,6 +1,6 @@
 ---
 layout:      post
-title:       なぜpingはsudoが必要がないのか
+title:       なぜpingはsudoが必要ないのか
 category:    memo
 author:      sa2taka
 tags:        linux
@@ -14,7 +14,7 @@ description:
 
 最近ネットワーク周りのOSの挙動に関して知る機会がありました。
 例えば、ChromeではL4レイヤ（TCP/UDP）での通信はOSに任せていて、特にL3(IP)を扱う場合は管理者権限が必要という話を聞きました。
-例えば、LinuxにおけるtracerouteはデフォルトではUDPを利用します。なるほど、IPレイヤーを直接扱う場合には権限が必要になるのか、と理解しました（まぁ後ほど補足しますが、実際には管理者権限なしでICMPでのtracerouteも可能です）。WindowsのtracertはICMPだし。
+LinuxにおけるtracerouteはデフォルトではUDPを利用します。なるほど、IPレイヤーを直接扱う場合には権限が必要になるのか、と理解しました（まぁ後ほど補足しますが、実際には管理者権限なしでICMPでのtracerouteも可能です）。WindowsのtracertはICMPだし。
 
 そうなると、TTLやデータサイズをオプションで設定可能なpingコマンドがsudoなしで実行できるのは不思議に思えます。
 
@@ -66,7 +66,7 @@ description:
 
 ## 3. Ping(ECHO)専用のソケット
 
-今の主流がこちら。Linux 3.0から、rawソケットを使わずにpingを送れるソケットが追加されました。Linux3.0自体は2011年ですが、有効になったのは2020年ぐらいからあたりらしい。
+今の主流がこちら。Linux 3.0から、rawソケットを使わずにpingを送れるソケットが追加されました。Linux3.0自体は2011年ですが、有効になったのは2020年ごろかららしい。
 
 具体的には、ソケットを開く際に
 
@@ -79,7 +79,7 @@ socket(AF_INET, SOCK_DGRAM, IPPROTO_ICMP)
 
 ソケットタイプに`SOCK_RAW`ではなく`SOCK_DGRAM`を設定することが可能になりました[^datagram]。
 
-[^datagram]:ちなみにSOCK_DGRAMはdatagramのことで、UDPのDと同じですね。Pv4/IPv6のソケットにおいて、昔は事実上UDP専用のソケットタイプだったようです。1回に送るデータを1回のメッセージとして送るものです。対となるのがSOCK_STREAMで、名前の通りデータをストリームで流し続け、OS側で適宜パケット（セグメント）に区切って送ります。
+[^datagram]:ちなみにSOCK_DGRAMはdatagramのことで、UDPのDと同じですね。IPv4/IPv6のソケットにおいて、昔は事実上UDP専用のソケットタイプだったようです。1回に送るデータを1回のメッセージとして送るものです。対となるのがSOCK_STREAMで、名前の通りデータをストリームで流し続け、OS側で適宜パケット（セグメント）に区切って送ります。
 
 ただ、このソケットで送れるのは、ICMPの中でもEcho Request（いわゆるping）だけです。また、応答の振り分けもカーネルがやってくれるので、他のプロセスのpingは見えません。
 
