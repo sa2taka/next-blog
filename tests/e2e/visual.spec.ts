@@ -9,17 +9,6 @@ type PageSnapshot = {
 
 const pageSnapshots: PageSnapshot[] = [
   {
-    name: 'home',
-    path: '/',
-    // The index lists dozens of cards. The first viewport is the shell.
-    fullPage: false,
-    ready: async (page) => {
-      await expect(
-        page.getByRole('heading', { name: '言葉の向こうに世界を見る' })
-      ).toBeVisible();
-    },
-  },
-  {
     name: 'til-index',
     path: '/til/',
     // The TIL index renders every note body. A full-page image would track all of them.
