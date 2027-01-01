@@ -248,6 +248,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@astrojs/runtime@npm:^0.1.7":
+  version: 0.1.9
+  resolution: "@astrojs/runtime@npm:0.1.9"
+  dependencies:
+    "@oslojs/encoding": "npm:^1.1.0"
+    clsx: "npm:^2.1.1"
+  checksum: 10c0/1aac359916b04facbbecc6a5bfec8bb5ab28de2de74b7f128e68a5a9085fd5423935de5f6232cc6d30b82acefd0d15548ec9d75e6c79f6305685449a000967c4
+  languageName: node
+  linkType: hard
+
 "@astrojs/sitemap@npm:3.7.8":
   version: 3.7.8
   resolution: "@astrojs/sitemap@npm:3.7.8"
@@ -2465,14 +2475,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"astro@npm:7.5.4":
-  version: 7.5.4
-  resolution: "astro@npm:7.5.4"
+"astro@npm:7.5.5":
+  version: 7.5.5
+  resolution: "astro@npm:7.5.5"
   dependencies:
     "@astrojs/compiler-rs": "npm:^0.6.0"
     "@astrojs/internal-helpers": "npm:^0.14.1"
     "@astrojs/markdown-satteri": "npm:^0.5.1"
-    "@astrojs/runtime": "npm:^0.1.6"
+    "@astrojs/runtime": "npm:^0.1.7"
     "@astrojs/telemetry": "npm:^3.4.2"
     "@astrojs/vite-plugin-astro": "npm:^0.1.9"
     "@capsizecss/unpack": "npm:^4.0.1"
@@ -2532,7 +2542,7 @@ __metadata:
       optional: true
   bin:
     astro: ./bin/astro.mjs
-  checksum: 10c0/40c16fac052867f5294ec1c0cb52332063a16648ce5a68116eaa7a0fbeedd6b0a1730f6495788ed29d3d38e835120a1aab29b221a098c4bda1ed2ddab8511f50
+  checksum: 10c0/2425988a62127c27d48d5c78f8431be5244eefd913a94e9961060396dbef625a8cd20caa56fb592232ef24273b47ca90b87d2f34fe87914de31b2b0e5e864873
   languageName: node
   linkType: hard
 
@@ -2681,7 +2691,7 @@ __metadata:
     "@types/html-to-text": "npm:9.0.4"
     "@types/node": "npm:26.6.12"
     "@types/prismjs": "npm:1.26.6"
-    astro: "npm:7.5.4"
+    astro: "npm:7.5.5"
     gifsicle: "npm:7.0.1"
     html-to-text: "npm:10.0.1"
     katex: "npm:0.19.4"
