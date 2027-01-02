@@ -1620,14 +1620,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.3":
-  version: 1.7.3
-  resolution: "@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.3"
+"@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.4":
+  version: 1.7.4
+  resolution: "@textlint-ja/textlint-rule-preset-ai-writing@npm:1.7.4"
   dependencies:
     "@textlint/regexp-string-matcher": "npm:^2.0.2"
     kuromojin: "npm:^3.1.0"
     textlint-util-to-string: "npm:^3.3.6"
-  checksum: 10c0/a3448d4db505768877caa940a7774b60a2e6024563da45c7e76e2536b5f09fdff0ed58dc0b127fc3d0a45a90ac489922f660aa9dd9130e7fe01b19f37bcd7254
+  checksum: 10c0/23a346c4d6079aa13e5482d7855b6b4be04e769b078386ed1486db7f62d6365b4a1d2218eba20f0d7437b52f15b74c025e29f1bd82fb15bee4654b2b19f1ae0f
   languageName: node
   linkType: hard
 
@@ -3012,7 +3012,7 @@ __metadata:
   resolution: "client@workspace:."
   dependencies:
     "@playwright/test": "npm:1.66.1"
-    "@textlint-ja/textlint-rule-preset-ai-writing": "npm:1.7.3"
+    "@textlint-ja/textlint-rule-preset-ai-writing": "npm:1.7.4"
     oxfmt: "npm:0.85.0"
     oxlint: "npm:1.100.0"
     oxlint-tsgolint: "npm:7.1.2000"
