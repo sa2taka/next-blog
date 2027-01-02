@@ -27,7 +27,7 @@
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
     "serve": "14.2.8",
-    "textlint": "16.2.5",
+    "textlint": "16.2.6",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-rule-no-dead-link": "6.2.3",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
