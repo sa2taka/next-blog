@@ -21,7 +21,7 @@
     "@astrojs/sitemap": "3.7.8",
     "@iktakahiro/markdown-it-katex": "^4.0.1",
     "astro": "7.5.5",
-    "katex": "0.19.4",
+    "katex": "0.19.5",
     "markdown-it": "^15.0.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-footnote": "^4.0.0",
